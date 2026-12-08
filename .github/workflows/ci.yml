@@ -1,11 +1,15 @@
 name: CI
 
 # Runs on every push and pull request. No API key or LLM needed:
-# tests cover indexing, retrieval quality (golden set), the MCP tools and the eval grader.
+# tests cover indexing, retrieval quality (golden set), the MCP tools, guardrails,
+# observability, access control and the audit log.
 on:
   push:
     branches: [main]
   pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   test:
@@ -17,9 +21,26 @@ jobs:
           enable-cache: true
       - name: Install dependencies
         run: uv sync --locked
-      - name: Lint
+      - name: Lint and security scan (Ruff, incl. flake8-bandit rules)
         run: uv run ruff check .
       - name: Tests
         run: uv run pytest -q
       - name: Retrieval evaluation (golden set)
         run: uv run python -m src.evals --retrieval-only --min-pass 0.95
+
+  dependency-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Export locked runtime dependencies
+        run: uv export --frozen --no-dev --no-hashes --format requirements-txt -o requirements-audit.txt
+      # Fails on any known vulnerability (PyPI advisory database) except those reviewed below.
+      # chromadb (no fixed release yet): CVE-2026-45829, -45830, -45831, -45833 are all in Chroma's HTTP
+      # server API. This app runs Chroma embedded (persist_directory, no server), so they don't apply.
+      # Re-review when chromadb ships a fix.
+      - name: Audit dependencies (pip-audit)
+        run: >
+          uvx pip-audit --requirement requirements-audit.txt --no-deps --disable-pip --progress-spinner off
+          --ignore-vuln PYSEC-2026-311 --ignore-vuln PYSEC-2026-3813
+          --ignore-vuln PYSEC-2026-3814 --ignore-vuln PYSEC-2026-3815

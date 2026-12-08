@@ -33,5 +33,12 @@
     "email": "rahul.menon@brightpath.example",
     "role": "hr_admin",
     "password_hash": "pbkdf2_sha256$600000$URaXEpA2aQk2ixKh4wc//A==$Fz+3CdTmrH7RfJrG0WURUveZErYvpXAugWxVEBEcQN0="
+  },
+  "farah.sharma": {
+    "employee_id": "E1045",
+    "name": "Farah Sharma",
+    "email": "farah.sharma@brightpath.example",
+    "role": "auditor",
+    "password_hash": "pbkdf2_sha256$600000$T0s/7ILnAQxgmhN3Sl8Isg==$xISeqtsh0lTlYGAESDHdwMfz0NC8WqqhVxC3THRB2YI="
   }
 }

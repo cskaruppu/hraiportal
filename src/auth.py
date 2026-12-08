@@ -20,7 +20,7 @@ from functools import lru_cache
 from src.config import MOCK_DIR
 
 USERS_FILE = MOCK_DIR / "users.json"
-DEMO_PASSWORD = "Demo@123"  # shared by every demo account; shown on the sign-in page
+DEMO_PASSWORD = "Demo@123"  # noqa: S105 - shared by every demo account and shown on the sign-in page
 PBKDF2_ITERATIONS = 600_000  # OWASP 2023+ recommendation for PBKDF2-SHA256
 MAX_FAILED_LOGINS = 5
 LOCKOUT_MINUTES = 15
@@ -38,6 +38,7 @@ PERMISSIONS: dict[str, str] = {
     "analytics.ai": "View assistant usage, knowledge gaps and answer quality",
     "policies.manage": "Upload, remove and re-index policy documents",
     "audit.read": "View the audit log, accounts and access matrix",
+    "observability.read": "View AI traces, latency, token usage and guardrail events",
     "demo.reset": "Reset the demo data",
 }
 
@@ -45,6 +46,8 @@ SELF_SERVICE = {"self.view", "assistant.self", "requests.own", "policies.read"}
 ROLES: dict[str, dict] = {
     "employee": {"label": "Employee", "permissions": SELF_SERVICE},
     "hr_admin": {"label": "HR Admin", "permissions": set(PERMISSIONS)},
+    # Read-only oversight (security / compliance / internal audit): no employee records, cases or copilot.
+    "auditor": {"label": "Auditor", "permissions": SELF_SERVICE | {"audit.read", "observability.read"}},
 }
 
 

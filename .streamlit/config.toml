@@ -21,6 +21,8 @@ borderColor = "#23385f"
 
 [server]
 maxUploadSize = 20  # MB; matches the policy upload limit
+enableXsrfProtection = true  # reject cross-site form posts (also the default; kept explicit)
+enableCORS = true
 
 [client]
 toolbarMode = "minimal"

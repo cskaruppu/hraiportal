@@ -77,6 +77,7 @@ ACCOUNTS = {
     "meera.iyer": ("E1003", "employee"),
     "priya.nair": ("E1004", "hr_admin"),
     "rahul.menon": ("E1005", "hr_admin"),
+    "farah.sharma": ("E1045", "auditor"),
 }
 
 

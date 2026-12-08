@@ -1,18 +1,18 @@
 """Chat page shared by the employee assistant and the HR copilot.
 
-The role passed to the agent always comes from the signed-in session. Each answer is logged
-(question, topic, answered or not, tools, time) for the HR AI insights page; employees can rate it.
+The role passed to the agent always comes from the signed-in session. Every question goes through the
+AI gateway (src/ai_gateway.py): guardrails, tracing and logging happen there. This page shows what the
+guardrails did (redactions, escalations, grounding check) next to each answer; users can rate answers.
 """
 
 import html
 
-import anthropic
 import streamlit as st
 
-from src import auth, store
+from src import ai_gateway, auth, store
 from src.config import llm_status
+from src.guardrails import RULE_LABELS
 from src.hr_data import employee, recommendations
-from src.insights import looks_declined, topic_for
 from src.ui import nav
 from src.ui.theme import page_header
 
@@ -77,43 +77,45 @@ def _render_extras(msg: dict) -> None:
             for s in msg["sources"]:
                 st.markdown(f"**{s['source']}** · {s['section']} · page {s['page']}")
                 st.caption(s["text"])
-    if msg.get("tools_used") is not None:
-        tools = ", ".join(dict.fromkeys(msg["tools_used"])) or "none"
-        st.caption(f":material/build: Tools: {tools} · :material/timer: {msg['seconds']}s")
+    badges = []
+    if rule := msg.get("blocked_rule"):
+        badges.append(f":red-badge[:material/block: Blocked by guardrail · {RULE_LABELS.get(rule, rule)}]")
+    if removed := msg.get("output_redactions"):
+        badges.append(f":violet-badge[:material/visibility_off: Hidden in answer: {', '.join(removed)}]")
+    if (g := msg.get("grounding")) and g["checked"]:
+        if g["unsupported"]:
+            figs = ", ".join(g["unsupported"])
+            badges.append(f":orange-badge[:material/error: Check figure{'s' * (len(g['unsupported']) > 1)}: {figs}]")
+        else:
+            badges.append(f":green-badge[:material/verified: {g['checked']} figures match sources]")
+    if "quality.uncited" in msg.get("flags", []):
+        badges.append(":orange-badge[:material/format_quote: No citation]")
+    if badges:
+        st.markdown(" ".join(badges), help=(
+            "Guardrails check every answer: personal data is hidden, and figures are compared with the cited "
+            "policy text and HR records. 'Check figure' means a number wasn't found there verbatim (it may be "
+            "calculated), so verify it before acting on it."
+        ))  # fmt: skip
+    if msg.get("trace_id"):
+        tools = ", ".join(dict.fromkeys(msg.get("tools_used") or [])) or "none"
+        st.caption(
+            f":material/build: Tools: {tools} · :material/timer: {msg['seconds']}s · "
+            f":material/fingerprint: Trace `{msg['trace_id'][:8]}`"
+        )
     if event_id := msg.get("event_id"):
         st.feedback("thumbs", key=f"fb-{event_id}", on_change=_rate, args=(event_id,))
+
+
+def _render_user(msg: dict) -> None:
+    st.markdown(msg["content"])
+    if removed := msg.get("redactions"):
+        st.caption(f":material/shield_lock: Removed before sending to the AI: {', '.join(removed)}")
 
 
 def _rate(event_id: int) -> None:
     value = st.session_state.get(f"fb-{event_id}")
     if value is not None:
         store.rate_chat(event_id, int(value))
-
-
-def _answer(user: auth.User, mode: str, history: list[dict], llm_label: str) -> dict:
-    try:
-        result = get_runner(llm_label).ask(history, user.employee_id, role=mode)
-    except anthropic.AuthenticationError:
-        return {"role": "assistant", "content": "⚠️ The Anthropic API key in `.env` was rejected. Check it and restart."}
-    except Exception as exc:  # surface setup/network problems in the chat
-        return {"role": "assistant", "content": f"⚠️ Something went wrong: `{type(exc).__name__}: {exc}`"}
-
-    question = history[-1]["content"]
-    answered = bool(result["answer"]) and not looks_declined(result["answer"])
-    top = result["sources"][0] if result["sources"] and answered else {}
-    topic = topic_for(top.get("section", ""), top.get("source", ""), question) if answered else topic_for(question)
-    event_id = store.log_chat(
-        user.employee_id, user.role, question, topic, answered, result["tools_used"], result["seconds"]
-    )
-    if mode == "hr_admin":
-        store.audit(
-            user.username,
-            user.role,
-            "copilot.query",
-            detail=question[:200],
-            target=",".join(dict.fromkeys(result["tools_used"])) or None,
-        )
-    return {"role": "assistant", "content": result["answer"], **result, "event_id": event_id}
 
 
 def render(user: auth.User, mode: str) -> None:
@@ -146,6 +148,11 @@ def render(user: auth.User, mode: str) -> None:
 
     for msg in messages:
         with st.chat_message(msg["role"]):
+            if msg["role"] == "user":
+                _render_user(msg)
+                continue
+            for notice in msg.get("notices", []):
+                st.info(notice, icon=":material/support:")
             st.markdown(msg["content"])
             _render_extras(msg)
 
@@ -165,7 +172,9 @@ def render(user: auth.User, mode: str) -> None:
         with st.chat_message("assistant"):
             with st.spinner("Checking the policy documents and HR records..."):
                 history = [{"role": m["role"], "content": m["content"]} for m in messages]
-                reply = _answer(user, mode, history, llm_label)
+                reply = ai_gateway.ask(lambda: get_runner(llm_label), user, history, mode)
             st.markdown(reply["content"])
+        if reply["input_redactions"]:  # show the user what was actually sent
+            messages[-1] = {"role": "user", "content": reply["sent_question"], "redactions": reply["input_redactions"]}
         messages.append(reply)
         st.rerun()

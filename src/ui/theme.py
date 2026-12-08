@@ -16,6 +16,7 @@ LOGO_IMG = (
 # Chart and status colors (validated palette; status colors always ship with an icon and a label).
 BLUE = "#257de0"
 ORANGE = "#f47230"
+AQUA = "#00b894"
 INK = "#191919"
 INK_2 = "#666666"
 GRID = "#e7e7e7"
@@ -76,6 +77,7 @@ hr.soft { border: none; border-top: 1px solid #edf0f5; margin: 0.1rem 0 0.4rem 0
              padding: 0.1rem 0.5rem; border-radius: 999px; margin-top: 0.25rem; }
 .role-employee { background: #d7e7fb; color: #0f4a96; }
 .role-hr_admin { background: #ffe1cc; color: #8a3200; }
+.role-auditor { background: #e3dcfb; color: #4a2fa8; }
 
 /* Sign-in page */
 .hero { background: linear-gradient(140deg, #0f1f3d 0%, #16346b 60%, #1b64be 100%); color: #e8eefa;

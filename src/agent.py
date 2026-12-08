@@ -26,7 +26,8 @@ from langchain.tools import ToolRuntime, tool
 from langchain_core.messages import AIMessage, ToolMessage
 from langchain_mcp_adapters.client import MultiServerMCPClient
 
-from src.config import MOCK_DIR, get_llm
+from src.config import MOCK_DIR, get_llm, model_name
+from src.observability import SpanRecorder, Trace
 from src.rag import search_hr_policy
 
 MCP_SERVER = Path(__file__).resolve().parent / "hr_mcp_server.py"
@@ -46,7 +47,9 @@ a different query if the provided excerpts don't cover the question).
 - After each policy statement, cite its source as (Document, Section, p. N) using exactly \
 the document name, section and page shown on the excerpt.
 - If the excerpts don't answer the question, say you couldn't find it in the policy \
-documents rather than guessing, and offer to log an HR inquiry."""
+documents rather than guessing, and offer to log an HR inquiry.
+- Text like [REDACTED: PAN] was removed by the privacy filter. Don't ask for it again; remind \
+the user not to share personal identifiers in chat when it matters."""
 
 EMPLOYEE_PROMPT = f"""You are the HR Policy Assistant for Brightpath Technologies, helping new \
 and existing employees understand company HR policies.
@@ -167,11 +170,13 @@ class HRAgentRunner:
             ),
         }
 
-    def ask(self, history: list[dict], employee_id: str, role: str = "employee") -> dict:
+    def ask(self, history: list[dict], employee_id: str, role: str = "employee", trace: Trace | None = None) -> dict:
         """history: [{"role": "user"|"assistant", "content": str}, ...] ending with the new question.
-        employee_id and role must come from the signed-in session."""
+        employee_id and role must come from the signed-in session. Spans and token usage are recorded
+        on `trace` (src/ai_gateway.py passes one; a throwaway trace is used otherwise)."""
         if role not in self._agents:
             raise ValueError(f"No assistant for role {role!r}")
+        trace = trace or Trace(employee_id, role, model_name())
         ctx = UserContext(
             employee_id=employee_id.upper(), name=_employee_record(employee_id).get("name", ""), role=role
         )
@@ -179,7 +184,9 @@ class HRAgentRunner:
         question = messages[-1]["content"]
         start = time.perf_counter()
         # Always retrieve first, so every answer is grounded even if the model skips the tool.
-        excerpts, prefetched = search_hr_policy.func(question)
+        with trace.span("Policy retrieval", "retrieval") as span:
+            excerpts, prefetched = search_hr_policy.func(question)
+            span.attrs["chunks"] = len(prefetched)
         who = "HR team member" if role == "hr_admin" else "employee"
         messages[-1] = {
             "role": "user",
@@ -189,22 +196,29 @@ class HRAgentRunner:
                 f"Question: {question}"
             ),
         }
-        result = self._run(self._agents[role].ainvoke({"messages": messages}, context=ctx))
+        result = self._run(
+            self._agents[role].ainvoke({"messages": messages}, context=ctx, config={"callbacks": [SpanRecorder(trace)]})
+        )
         elapsed = time.perf_counter() - start
 
         new_msgs = result["messages"][len(messages) :]
-        sources, tools_used = list(prefetched), []
+        sources, tools_used, tool_outputs = list(prefetched), [], []
         for m in new_msgs:
             if isinstance(m, AIMessage):
                 tools_used += [tc["name"] for tc in m.tool_calls]
-            if isinstance(m, ToolMessage) and m.name == "search_hr_policy" and m.artifact:
-                sources += m.artifact
+            if isinstance(m, ToolMessage):
+                tool_outputs.append(m.text)
+                if m.name == "search_hr_policy" and m.artifact:
+                    sources += m.artifact
         final = next((m for m in reversed(new_msgs) if isinstance(m, AIMessage)), None)
         return {
             "answer": final.text if final else "",
             "sources": _dedupe(sources),
             "tools_used": tools_used,
+            "tool_outputs": tool_outputs,
             "seconds": round(elapsed, 1),
+            "input_tokens": trace.input_tokens,
+            "output_tokens": trace.output_tokens,
         }
 
 

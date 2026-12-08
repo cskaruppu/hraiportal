@@ -2,18 +2,20 @@
 
 Run:  uv run streamlit run app.py   then open http://localhost:8501
 
-Sign in with a demo account (password Demo@123): asha.rao or vikram.shah (Employee), priya.nair (HR Admin).
-Employees only get the "My workspace" pages; HR Admins also get "HR administration".
+Sign in with a demo account (password Demo@123): asha.rao or vikram.shah (Employee), priya.nair (HR Admin),
+farah.sharma (Auditor). Each page is shown only to roles with its permission (src/auth.py): employees get
+"My workspace", HR Admins also get "HR administration" and "Trust & governance", auditors get "My workspace"
+plus the read-only "Trust & governance" pages.
 """
 
 import html
 
 import streamlit as st
 
-from src import auth, store
+from src import auth, observability, store
 from src.config import llm_status
 from src.ingest import build_index, index_size
-from src.ui import assistant, employee, hr, login, nav, session
+from src.ui import assistant, employee, governance, hr, login, nav, session
 from src.ui.theme import LOGO_PATH, inject_css, role_pill
 
 st.set_page_config(
@@ -27,7 +29,9 @@ inject_css()
 
 @st.cache_resource(show_spinner="Preparing the HR portal...")
 def startup() -> bool:
+    observability.configure_logging()  # JSON logs on stderr
     store.init_db()  # creates the database and demo history on first run
+    store.purge_expired()  # data retention (DATA_RETENTION_DAYS / AUDIT_RETENTION_DAYS)
     if index_size() == 0:
         build_index()
     return True
@@ -49,24 +53,30 @@ def page(fn, title: str, icon: str, url: str, **kw) -> st.Page:
     return p
 
 
-pages = {
-    "My workspace": [
-        page(employee.home, "My dashboard", ":material/dashboard:", "home", default=True),
-        page(lambda u: assistant.render(u, "employee"), "Ask HR", ":material/forum:", "assistant"),
-        page(employee.requests, "My requests", ":material/confirmation_number:", "requests"),
-        page(employee.policies, "Policy library", ":material/menu_book:", "policies"),
-    ],
-}
-if auth.can(user, "hr.dashboard"):
-    pages["HR administration"] = [
-        page(hr.overview, "HR command center", ":material/monitoring:", "hr"),
-        page(hr.directory, "Employee directory", ":material/badge:", "directory"),
-        page(hr.cases, "Case management", ":material/support_agent:", "cases"),
-        page(hr.insights, "AI insights", ":material/insights:", "insights"),
-        page(lambda u: assistant.render(u, "hr_admin"), "HR Copilot", ":material/smart_toy:", "copilot"),
-        page(hr.policy_admin, "Policy management", ":material/library_books:", "policy-admin"),
-        page(hr.security, "Security & audit", ":material/shield_lock:", "security"),
-    ]
+# (section, permission, page function, title, icon, url). A page is listed only if the user has its permission;
+# each page also checks the permission itself before reading any data.
+PAGES = [
+    ("My workspace", "self.view", employee.home, "My dashboard", ":material/dashboard:", "home"),
+    ("My workspace", "assistant.self", lambda u: assistant.render(u, "employee"), "Ask HR", ":material/forum:",
+     "assistant"),
+    ("My workspace", "requests.own", employee.requests, "My requests", ":material/confirmation_number:", "requests"),
+    ("My workspace", "policies.read", employee.policies, "Policy library", ":material/menu_book:", "policies"),
+    ("HR administration", "hr.dashboard", hr.overview, "HR command center", ":material/monitoring:", "hr"),
+    ("HR administration", "employees.read_all", hr.directory, "Employee directory", ":material/badge:", "directory"),
+    ("HR administration", "cases.manage", hr.cases, "Case management", ":material/support_agent:", "cases"),
+    ("HR administration", "analytics.ai", hr.insights, "AI insights", ":material/insights:", "insights"),
+    ("HR administration", "assistant.hr", lambda u: assistant.render(u, "hr_admin"), "HR Copilot",
+     ":material/smart_toy:", "copilot"),
+    ("HR administration", "policies.manage", hr.policy_admin, "Policy management", ":material/library_books:",
+     "policy-admin"),
+    ("Trust & governance", "observability.read", governance.observability, "AI observability",
+     ":material/troubleshoot:", "observability"),
+    ("Trust & governance", "audit.read", hr.security, "Security & audit", ":material/shield_lock:", "security"),
+]  # fmt: skip
+pages: dict[str, list[st.Page]] = {}
+for section, permission, fn, title, icon, url in PAGES:
+    if auth.can(user, permission):
+        pages.setdefault(section, []).append(page(fn, title, icon, url, default=url == "home"))
 
 st.logo(str(LOGO_PATH), size="large")
 with st.sidebar:

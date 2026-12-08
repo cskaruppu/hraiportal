@@ -1,5 +1,6 @@
 """HR administration pages (HR Admin role only). Each page checks its permission before reading data."""
 
+import os
 import re
 from datetime import date, datetime, timedelta
 from statistics import median
@@ -7,10 +8,11 @@ from statistics import median
 import pandas as pd
 import streamlit as st
 
-from src import auth, store
+from src import auth, guardrails, store
 from src.config import POLICY_DIR
 from src.hr_data import ENTITLEMENTS, employees, probation_end, tenure_label
 from src.ui import charts, nav
+from src.ui.exports import export_csv
 from src.ui.session import require
 from src.ui.theme import (
     PRIORITY_BADGE,
@@ -25,6 +27,7 @@ from src.ui.theme import (
 )
 
 MAX_UPLOAD_MB = 20
+QUARANTINE_DIR = POLICY_DIR.parent / "quarantine"  # flagged uploads: kept for review, never indexed
 CASE_COLUMNS = [
     "Case",
     "Subject",
@@ -287,9 +290,8 @@ def directory(user: auth.User) -> None:
         },
     )
     a, _ = st.columns([1, 4])
-    csv = df.to_csv(index=False).encode()
-    if a.download_button("Export CSV", csv, "employees.csv", "text/csv", icon=":material/download:"):
-        store.audit(user.username, user.role, "employees.export", detail=f"{len(df)} rows")
+    with a:
+        export_csv(user, df, label="Export CSV", filename="employees.csv", action="employees.export", key="dir-export")
 
     if not event.selection.rows:
         return
@@ -656,20 +658,37 @@ def policy_admin(user: auth.User) -> None:
             "(e.g. '3.2 Sick Leave') become citable sections.",
         )
         files = st.file_uploader("Upload PDFs", type=["pdf"], accept_multiple_files=True, label_visibility="collapsed")
-        if files and st.button("Upload and index", type="primary", icon=":material/upload:"):
+        st.caption(
+            ":material/verified_user: Every file is scanned before indexing: file type, size, active content "
+            "(JavaScript, embedded files), hidden instructions aimed at the AI, and personal data."
+        )
+        if files and st.button("Scan, upload and index", type="primary", icon=":material/upload:"):
             saved = []
             for f in files:
                 data = f.getvalue()
-                if not data.startswith(b"%PDF"):
-                    st.error(f"{f.name} isn't a valid PDF.")
-                    continue
-                if len(data) > MAX_UPLOAD_MB * 1024 * 1024:
-                    st.error(f"{f.name} is larger than {MAX_UPLOAD_MB} MB.")
-                    continue
                 name = _safe_pdf_name(f.name)
+                verdict, findings = guardrails.scan_document(data, MAX_UPLOAD_MB * 1024 * 1024)
+                reasons = "; ".join(x.detail for x in findings)
+                store.log_guardrail_events(None, user.employee_id, user.role, findings)
+                if verdict == "reject":
+                    st.error(f"**{f.name}** was rejected: {reasons}.", icon=":material/block:")
+                    store.audit(user.username, user.role, "policy.rejected", target=name, detail=reasons)
+                    continue
+                if verdict == "quarantine":
+                    QUARANTINE_DIR.mkdir(parents=True, exist_ok=True)
+                    (QUARANTINE_DIR / name).write_bytes(data)
+                    st.error(
+                        f"**{f.name}** was quarantined and not indexed: {reasons}. "
+                        "Ask the document owner for a clean copy.",
+                        icon=":material/gpp_bad:",
+                    )
+                    store.audit(user.username, user.role, "policy.quarantined", target=name, detail=reasons)
+                    continue
                 (POLICY_DIR / name).write_bytes(data)
                 saved.append(name)
-                store.audit(user.username, user.role, "policy.upload", target=name, detail=f"{len(data)} bytes")
+                store.audit(
+                    user.username, user.role, "policy.upload", target=name, detail=f"{len(data)} bytes, scan clean"
+                )
             if saved:
                 with st.spinner("Indexing..."):
                     n = build_index()
@@ -696,41 +715,99 @@ def policy_admin(user: auth.User) -> None:
 # ---------- Security & audit ----------
 
 
+def _controls(integrity: dict) -> list[tuple[str, str, str]]:
+    """(status, control, how) for the security posture card. status: ok | warn | info."""
+    from src.ai_gateway import RATE_LIMIT_REQUESTS, RATE_LIMIT_WINDOW_MINUTES
+    from src.observability import otel_endpoint
+
+    n_roles, n_perms = len(auth.ROLES), len(auth.PERMISSIONS)
+    keyed = bool(os.getenv("AUDIT_SIGNING_KEY", "").strip())
+    return [
+        ("ok", "Password storage", f"PBKDF2-SHA256, {auth.PBKDF2_ITERATIONS:,} iterations, unique salt per user"),
+        (
+            "ok",
+            "Brute-force protection",
+            f"Locks after {auth.MAX_FAILED_LOGINS} failures for {auth.LOCKOUT_MINUTES} min; one error for all failures",
+        ),
+        ("ok", "Sessions", f"Server-side; signed out after {auth.SESSION_TIMEOUT_MINUTES} min idle; XSRF protection on"),
+        ("ok", "Role-based access", f"{n_roles} roles, {n_perms} permissions, checked by every page and AI tool"),
+        ("ok", "AI tool scoping", "An employee's assistant can only read that employee's records"),
+        (
+            "ok",
+            "AI guardrails",
+            (f"Injection blocking, personal-data redaction, output checks, {RATE_LIMIT_REQUESTS} questions / "
+            f"{RATE_LIMIT_WINDOW_MINUTES} min"),
+        ),
+        (
+            "ok" if integrity["ok"] else "warn",
+            "Audit log integrity",
+            f"HMAC-SHA256 hash chain · {integrity['checked']:,} entries verified"
+            if integrity["ok"]
+            else f"Chain broken at entry #{integrity['broken_at']}: {integrity['reason']}",
+        ),
+        ("ok" if keyed else "info", "Audit signing key", "From AUDIT_SIGNING_KEY" if keyed else
+         "Local key file; use AUDIT_SIGNING_KEY from a secrets manager in production"),
+        (
+            "ok",
+            "Data retention",
+            (f"Questions, traces, guardrail events: {store.RETENTION_DAYS} days · audit log: "
+            f"{store.AUDIT_RETENTION_DAYS} days"),
+        ),
+        ("ok", "Upload scanning", "Type, size, active content, hidden AI instructions and personal data"),
+        ("ok", "Data exports", "Business reason required and audited; spreadsheet formulas neutralised"),
+        ("ok" if otel_endpoint() else "info", "Telemetry export", f"OpenTelemetry → {otel_endpoint()}" if
+         otel_endpoint() else "Local only; set OTEL_EXPORTER_OTLP_ENDPOINT to send traces to your platform"),
+        ("info", "Single sign-on", "Demo accounts; connect an OpenID Connect provider (Entra ID, Okta) in production"),
+    ]  # fmt: skip
+
+
+CONTROL_BADGE = {
+    "ok": ":green-badge[:material/check_circle: Active]",
+    "warn": ":red-badge[:material/error: Action needed]",
+    "info": ":gray-badge[:material/info: Demo setting]",
+}
+
+
 def security(user: auth.User) -> None:
     require(user, "audit.read")
     page_header(
-        "Security & audit", "Who can do what, who signed in, and every sensitive action.", eyebrow="HR administration"
+        "Security & audit",
+        "Security controls, who can do what, who signed in, and every sensitive action.",
+        eyebrow="Trust & governance",
     )
-    events = store.audit_events(2000)
+    events = store.audit_events(5000)
     day_ago = (datetime.now() - timedelta(days=1)).isoformat()
     recent = [e for e in events if e["created_at"] > day_ago]
-    c = st.columns(4)
+    c = st.columns(5)
     c[0].metric("Sign-ins · 24 h", sum(e["action"] == "login.success" for e in recent), border=True)
     c[1].metric(
         "Failed sign-ins · 24 h", sum(e["action"] in ("login.failed", "login.locked") for e in recent), border=True
     )
     c[2].metric("Access denied · 24 h", sum(e["action"] == "access.denied" for e in recent), border=True)
-    c[3].metric("Record views · 24 h", sum(e["action"] == "employee.view" for e in recent), border=True)
+    c[3].metric("AI attacks · 24 h", sum(e["action"] == "guardrail.block" for e in recent), border=True)
+    c[4].metric("Record views · 24 h", sum(e["action"] == "employee.view" for e in recent), border=True)
 
-    a, b = st.columns([1.3, 1], gap="medium")
-    with a, card("matrix"):
-        card_title("Role permissions", "Enforced on every page and in the AI assistant's tools.")
-        matrix = pd.DataFrame(
-            [
-                {"Permission": desc, **{r["label"]: perm in r["permissions"] for r in auth.ROLES.values()}}
-                for perm, desc in auth.PERMISSIONS.items()
-            ]
-        )
-        st.dataframe(
-            matrix,
-            hide_index=True,
-            width="stretch",
-            height=36 * (len(matrix) + 1) + 3,
-            column_config={
-                "Permission": st.column_config.TextColumn(width=330),
-                **{r["label"]: st.column_config.CheckboxColumn(width=80) for r in auth.ROLES.values()},
-            },
-        )
+    integrity = store.verify_audit_chain()
+    with card("controls"):
+        card_title("Security controls", "What protects the portal and its data, and how it is configured.")
+        rows = "\n".join(f"| {CONTROL_BADGE[st_]} | **{name}** | {how} |" for st_, name, how in _controls(integrity))
+        st.markdown("| Status | Control | How |\n|---|---|---|\n" + rows)
+    a, b = st.columns([1, 1.3], gap="medium")
+    with a, card("integrity"):
+        card_title("Audit log integrity", "Each entry is signed and chained to the one before it.")
+        if integrity["ok"]:
+            st.success(
+                f"**Verified.** All {integrity['checked']:,} entries match their signatures; nothing was "
+                "edited or removed.",
+                icon=":material/verified:",
+            )
+        else:
+            st.error(
+                f"**Tampering detected** at entry #{integrity['broken_at']}: {integrity['reason']}. "
+                "Investigate before relying on this log.",
+                icon=":material/gpp_bad:",
+            )
+        st.caption(f"Checked just now · retention {store.AUDIT_RETENTION_DAYS} days")
     with b, card("accounts"):
         card_title("Accounts", "Demo accounts. In production, connect your identity provider (SSO).")
         last = store.last_logins()
@@ -749,51 +826,82 @@ def security(user: auth.User) -> None:
             width="stretch",
             column_config={"Last sign-in": st.column_config.DatetimeColumn(format="DD MMM, HH:mm")},
         )
-        st.divider()
-        card_title("Reset demo data", "Restores the sample cases, assistant history and an empty audit log.")
-        sure = st.checkbox("I want to wipe and re-seed the demo data")
-        if st.button("Reset demo data", icon=":material/restart_alt:", disabled=not sure):
-            require(user, "demo.reset")
-            store.reset_demo_data(user.username, user.role)
-            flash("Demo data reset: sample cases and assistant history restored, audit log cleared.")
-            st.rerun()
+
+    with card("matrix"):
+        card_title("Role permissions", "Enforced on every page and in the AI assistant's tools.")
+        matrix = pd.DataFrame(
+            [
+                {"Permission": desc, **{r["label"]: perm in r["permissions"] for r in auth.ROLES.values()}}
+                for perm, desc in auth.PERMISSIONS.items()
+            ]
+        )
+        st.dataframe(
+            matrix,
+            hide_index=True,
+            width="stretch",
+            height=36 * (len(matrix) + 1) + 3,
+            column_config={
+                "Permission": st.column_config.TextColumn(width=480),
+                **{r["label"]: st.column_config.CheckboxColumn(width=110) for r in auth.ROLES.values()},
+            },
+        )
 
     with card("audit"):
-        card_title("Audit log", f"Most recent {len(events)} events")
+        card_title("Audit log", f"Most recent {len(events):,} events")
         df = pd.DataFrame(events)
         if df.empty:
             st.caption("No events yet.")
-            return
-        f1, f2 = st.columns([1, 2])
-        actions = f1.multiselect(
-            "Action", sorted(df["action"].unique()), placeholder="All actions", label_visibility="collapsed"
-        )
-        who = f2.text_input("Actor", placeholder="Filter by user", label_visibility="collapsed")
-        if actions:
-            df = df[df["action"].isin(actions)]
-        if who.strip():
-            df = df[df["actor"].str.contains(who.strip(), case=False, regex=False)]
-        df["created_at"] = pd.to_datetime(df["created_at"])
-        st.dataframe(
-            df.drop(columns=["id"]).rename(
-                columns={
-                    "created_at": "Time",
-                    "actor": "Actor",
-                    "role": "Role",
-                    "action": "Action",
-                    "target": "Target",
-                    "detail": "Detail",
-                }
-            ),
-            hide_index=True,
-            width="stretch",
-            height=360,
-            column_config={"Time": st.column_config.DatetimeColumn(format="DD MMM YYYY, HH:mm:ss")},
-        )
-        st.download_button(
-            "Export audit log (CSV)",
-            df.to_csv(index=False).encode(),
-            "audit_log.csv",
-            "text/csv",
-            icon=":material/download:",
-        )
+        else:
+            f1, f2, f3 = st.columns([1.2, 1.6, 0.7])
+            actions = f1.multiselect(
+                "Action", sorted(df["action"].unique()), placeholder="All actions", label_visibility="collapsed"
+            )
+            who = f2.text_input("Actor", placeholder="Filter by user", label_visibility="collapsed")
+            if actions:
+                df = df[df["action"].isin(actions)]
+            if who.strip():
+                df = df[df["actor"].str.contains(who.strip(), case=False, regex=False)]
+            df["created_at"] = pd.to_datetime(df["created_at"])
+            view = (
+                df.drop(columns=["prev_hash"])
+                .fillna({"role": "", "target": "", "detail": ""})
+                .rename(
+                    columns={
+                        "id": "#",
+                        "created_at": "Time",
+                        "actor": "Actor",
+                        "role": "Role",
+                        "action": "Action",
+                        "target": "Target",
+                        "detail": "Detail",
+                        "hash": "Signature",
+                    }
+                )
+            )
+            view["Signature"] = view["Signature"].str[:12]
+            with f3:
+                export_csv(user, view, label="Export", filename="audit_log.csv", action="audit.export", key="audit-x")
+            st.dataframe(
+                view,
+                hide_index=True,
+                width="stretch",
+                height=380,
+                column_config={
+                    "#": st.column_config.NumberColumn(width=60),
+                    "Time": st.column_config.DatetimeColumn(format="DD MMM YYYY, HH:mm:ss", width=170),
+                    "Signature": st.column_config.TextColumn(width=110, help="First characters of the HMAC"),
+                },
+            )
+
+    if auth.can(user, "demo.reset"):
+        with card("reset"):
+            card_title(
+                "Reset demo data",
+                "Restores the sample cases, assistant history and traces, and starts a new audit log.",
+            )
+            sure = st.checkbox("I want to wipe and re-seed the demo data")
+            if st.button("Reset demo data", icon=":material/restart_alt:", disabled=not sure):
+                require(user, "demo.reset")
+                store.reset_demo_data(user.username, user.role)
+                flash("Demo data reset: sample cases, assistant history and traces restored, audit log restarted.")
+                st.rerun()

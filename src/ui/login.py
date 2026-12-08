@@ -10,12 +10,14 @@ DEMO_ACCOUNTS = [
     ("asha.rao", "Asha Rao", "Employee · Engineering", "New joiner on probation"),
     ("vikram.shah", "Vikram Shah", "Employee · Sales", "Leave about to lapse, travel expenses"),
     ("priya.nair", "Priya Nair", "HR Admin · People team", "Full access: dashboards, cases, audit"),
+    ("farah.sharma", "Farah Sharma", "Auditor · Operations", "Read-only: AI observability and audit log"),
 ]
 
 FEATURES = [
     ("🧭", "Answers grounded in your policies", "Every answer cites the document, section and page."),
     ("🔐", "Role-based access", "Employees see only their own records. HR sees the whole picture."),
-    ("📊", "HR command center", "Workforce, case SLAs and AI knowledge gaps in one place."),
+    ("🛡️", "Guardrails on every answer", "Prompt-injection blocking, personal-data redaction, fact checks."),
+    ("📊", "Observable and auditable", "Traces, latency and token use for every answer; a tamper-evident audit log."),
 ]
 
 

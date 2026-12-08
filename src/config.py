@@ -32,6 +32,13 @@ def ollama_model() -> str:
     return os.getenv("OLLAMA_MODEL", "llama-3.2-3b-it")
 
 
+def model_name() -> str:
+    """The configured model ID, recorded on every trace."""
+    if llm_provider() == "anthropic":
+        return os.getenv("ANTHROPIC_MODEL", "claude-opus-5-5")
+    return ollama_model()
+
+
 def llm_status() -> tuple[bool, str]:
     """Is the selected LLM usable right now? Returns (ready, label or setup hint)."""
     provider = llm_provider()
