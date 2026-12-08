@@ -1,4 +1,4 @@
-# Brightpath People Hub theme (Streamlit reads this automatically).
+# Portal theme (Streamlit reads this automatically).
 [theme]
 base = "light"
 primaryColor = "#2370cd"

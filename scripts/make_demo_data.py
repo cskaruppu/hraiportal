@@ -1,4 +1,4 @@
-"""Generate the demo HR directory and sign-in accounts for the fictional Brightpath Technologies.
+"""Generate the demo HR directory and sign-in accounts (fictional people) for the demo company.
 
 Run:  uv run python scripts/make_demo_data.py [--as-of 2026-12-08]
 
@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.auth import DEMO_PASSWORD, hash_password
 
 MOCK_DIR = Path(__file__).resolve().parents[1] / "data" / "mock"
-DOMAIN = "brightpath.example"
+DOMAIN = "example.com"
 
 # (department, headcount, head title, other titles)
 DEPARTMENTS = [

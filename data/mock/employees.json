@@ -1,7 +1,7 @@
 {
   "E1001": {
     "name": "Asha Rao",
-    "email": "asha.rao@brightpath.example",
+    "email": "asha.rao@example.com",
     "title": "Software Engineer",
     "department": "Engineering",
     "location": "Bengaluru",
@@ -22,7 +22,7 @@
   },
   "E1002": {
     "name": "Vikram Shah",
-    "email": "vikram.shah@brightpath.example",
+    "email": "vikram.shah@example.com",
     "title": "Account Executive",
     "department": "Sales",
     "location": "Pune",
@@ -43,7 +43,7 @@
   },
   "E1003": {
     "name": "Meera Iyer",
-    "email": "meera.iyer@brightpath.example",
+    "email": "meera.iyer@example.com",
     "title": "Financial Analyst",
     "department": "Finance",
     "location": "Bengaluru",
@@ -64,7 +64,7 @@
   },
   "E1004": {
     "name": "Priya Nair",
-    "email": "priya.nair@brightpath.example",
+    "email": "priya.nair@example.com",
     "title": "HR Business Partner",
     "department": "People",
     "location": "Bengaluru",
@@ -85,7 +85,7 @@
   },
   "E1005": {
     "name": "Rahul Menon",
-    "email": "rahul.menon@brightpath.example",
+    "email": "rahul.menon@example.com",
     "title": "HR Operations Specialist",
     "department": "People",
     "location": "Bengaluru",
@@ -106,7 +106,7 @@
   },
   "E1006": {
     "name": "Farah Reddy",
-    "email": "farah.reddy@brightpath.example",
+    "email": "farah.reddy@example.com",
     "title": "Engineering Manager",
     "department": "Engineering",
     "location": "Bengaluru",
@@ -127,7 +127,7 @@
   },
   "E1007": {
     "name": "Farah Banerjee",
-    "email": "farah.banerjee@brightpath.example",
+    "email": "farah.banerjee@example.com",
     "title": "Software Engineer",
     "department": "Engineering",
     "location": "Bengaluru",
@@ -148,7 +148,7 @@
   },
   "E1008": {
     "name": "Suresh Singh",
-    "email": "suresh.singh@brightpath.example",
+    "email": "suresh.singh@example.com",
     "title": "QA Engineer",
     "department": "Engineering",
     "location": "Bengaluru",
@@ -169,7 +169,7 @@
   },
   "E1009": {
     "name": "Nikhil Khan",
-    "email": "nikhil.khan@brightpath.example",
+    "email": "nikhil.khan@example.com",
     "title": "Software Engineer",
     "department": "Engineering",
     "location": "Hyderabad",
@@ -190,7 +190,7 @@
   },
   "E1010": {
     "name": "Farah Mehta",
-    "email": "farah.mehta@brightpath.example",
+    "email": "farah.mehta@example.com",
     "title": "Senior Software Engineer",
     "department": "Engineering",
     "location": "Pune",
@@ -211,7 +211,7 @@
   },
   "E1011": {
     "name": "Tarun Joshi",
-    "email": "tarun.joshi@brightpath.example",
+    "email": "tarun.joshi@example.com",
     "title": "DevOps Engineer",
     "department": "Engineering",
     "location": "Pune",
@@ -232,7 +232,7 @@
   },
   "E1012": {
     "name": "Nandini Kapoor",
-    "email": "nandini.kapoor@brightpath.example",
+    "email": "nandini.kapoor@example.com",
     "title": "DevOps Engineer",
     "department": "Engineering",
     "location": "Hyderabad",
@@ -253,7 +253,7 @@
   },
   "E1013": {
     "name": "Gayatri Saxena",
-    "email": "gayatri.saxena@brightpath.example",
+    "email": "gayatri.saxena@example.com",
     "title": "DevOps Engineer",
     "department": "Engineering",
     "location": "Pune",
@@ -274,7 +274,7 @@
   },
   "E1014": {
     "name": "Gayatri Banerjee",
-    "email": "gayatri.banerjee@brightpath.example",
+    "email": "gayatri.banerjee@example.com",
     "title": "Senior Software Engineer",
     "department": "Engineering",
     "location": "Bengaluru",
@@ -295,7 +295,7 @@
   },
   "E1015": {
     "name": "Harsh Bose",
-    "email": "harsh.bose@brightpath.example",
+    "email": "harsh.bose@example.com",
     "title": "Software Engineer",
     "department": "Engineering",
     "location": "Pune",
@@ -316,7 +316,7 @@
   },
   "E1016": {
     "name": "Pooja Kapoor",
-    "email": "pooja.kapoor@brightpath.example",
+    "email": "pooja.kapoor@example.com",
     "title": "Software Engineer",
     "department": "Engineering",
     "location": "Bengaluru",
@@ -337,7 +337,7 @@
   },
   "E1017": {
     "name": "Arjun Menon",
-    "email": "arjun.menon@brightpath.example",
+    "email": "arjun.menon@example.com",
     "title": "Head of Product",
     "department": "Product",
     "location": "Bengaluru",
@@ -358,7 +358,7 @@
   },
   "E1018": {
     "name": "Imran Singh",
-    "email": "imran.singh@brightpath.example",
+    "email": "imran.singh@example.com",
     "title": "Product Manager",
     "department": "Product",
     "location": "Bengaluru",
@@ -379,7 +379,7 @@
   },
   "E1019": {
     "name": "Sanya Patel",
-    "email": "sanya.patel@brightpath.example",
+    "email": "sanya.patel@example.com",
     "title": "Product Designer",
     "department": "Product",
     "location": "Bengaluru",
@@ -400,7 +400,7 @@
   },
   "E1020": {
     "name": "Manish Hegde",
-    "email": "manish.hegde@brightpath.example",
+    "email": "manish.hegde@example.com",
     "title": "Product Manager",
     "department": "Product",
     "location": "Bengaluru",
@@ -421,7 +421,7 @@
   },
   "E1021": {
     "name": "Deepak Singh",
-    "email": "deepak.singh@brightpath.example",
+    "email": "deepak.singh@example.com",
     "title": "Regional Sales Manager",
     "department": "Sales",
     "location": "Bengaluru",
@@ -442,7 +442,7 @@
   },
   "E1022": {
     "name": "Suresh Hegde",
-    "email": "suresh.hegde@brightpath.example",
+    "email": "suresh.hegde@example.com",
     "title": "Sales Development Rep",
     "department": "Sales",
     "location": "Hyderabad",
@@ -463,7 +463,7 @@
   },
   "E1023": {
     "name": "Suresh Verma",
-    "email": "suresh.verma@brightpath.example",
+    "email": "suresh.verma@example.com",
     "title": "Account Executive",
     "department": "Sales",
     "location": "Bengaluru",
@@ -484,7 +484,7 @@
   },
   "E1024": {
     "name": "Amit Reddy",
-    "email": "amit.reddy@brightpath.example",
+    "email": "amit.reddy@example.com",
     "title": "Sales Development Rep",
     "department": "Sales",
     "location": "Hyderabad",
@@ -505,7 +505,7 @@
   },
   "E1025": {
     "name": "Deepak Bose",
-    "email": "deepak.bose@brightpath.example",
+    "email": "deepak.bose@example.com",
     "title": "Sales Development Rep",
     "department": "Sales",
     "location": "Hyderabad",
@@ -526,7 +526,7 @@
   },
   "E1026": {
     "name": "Sanya Saxena",
-    "email": "sanya.saxena@brightpath.example",
+    "email": "sanya.saxena@example.com",
     "title": "Account Executive",
     "department": "Sales",
     "location": "Hyderabad",
@@ -547,7 +547,7 @@
   },
   "E1027": {
     "name": "Divya Rao",
-    "email": "divya.rao@brightpath.example",
+    "email": "divya.rao@example.com",
     "title": "Sales Development Rep",
     "department": "Sales",
     "location": "Chennai",
@@ -568,7 +568,7 @@
   },
   "E1028": {
     "name": "Pooja Patel",
-    "email": "pooja.patel@brightpath.example",
+    "email": "pooja.patel@example.com",
     "title": "Customer Success Lead",
     "department": "Customer Success",
     "location": "Chennai",
@@ -589,7 +589,7 @@
   },
   "E1029": {
     "name": "Leela Sharma",
-    "email": "leela.sharma@brightpath.example",
+    "email": "leela.sharma@example.com",
     "title": "Support Specialist",
     "department": "Customer Success",
     "location": "Bengaluru",
@@ -610,7 +610,7 @@
   },
   "E1030": {
     "name": "Joseph Srinivasan",
-    "email": "joseph.srinivasan@brightpath.example",
+    "email": "joseph.srinivasan@example.com",
     "title": "Support Specialist",
     "department": "Customer Success",
     "location": "Bengaluru",
@@ -631,7 +631,7 @@
   },
   "E1031": {
     "name": "Amit Pillai",
-    "email": "amit.pillai@brightpath.example",
+    "email": "amit.pillai@example.com",
     "title": "Support Specialist",
     "department": "Customer Success",
     "location": "Pune",
@@ -652,7 +652,7 @@
   },
   "E1032": {
     "name": "Harsh Rao",
-    "email": "harsh.rao@brightpath.example",
+    "email": "harsh.rao@example.com",
     "title": "Support Specialist",
     "department": "Customer Success",
     "location": "Hyderabad",
@@ -673,7 +673,7 @@
   },
   "E1033": {
     "name": "Tanvi Khan",
-    "email": "tanvi.khan@brightpath.example",
+    "email": "tanvi.khan@example.com",
     "title": "Customer Success Manager",
     "department": "Customer Success",
     "location": "Pune",
@@ -694,7 +694,7 @@
   },
   "E1034": {
     "name": "Mitali Bose",
-    "email": "mitali.bose@brightpath.example",
+    "email": "mitali.bose@example.com",
     "title": "Marketing Manager",
     "department": "Marketing",
     "location": "Bengaluru",
@@ -715,7 +715,7 @@
   },
   "E1035": {
     "name": "Aditya Chatterjee",
-    "email": "aditya.chatterjee@brightpath.example",
+    "email": "aditya.chatterjee@example.com",
     "title": "Content Strategist",
     "department": "Marketing",
     "location": "Hyderabad",
@@ -736,7 +736,7 @@
   },
   "E1036": {
     "name": "Tanvi Krishnan",
-    "email": "tanvi.krishnan@brightpath.example",
+    "email": "tanvi.krishnan@example.com",
     "title": "Marketing Specialist",
     "department": "Marketing",
     "location": "Chennai",
@@ -757,7 +757,7 @@
   },
   "E1037": {
     "name": "Bhavna Gupta",
-    "email": "bhavna.gupta@brightpath.example",
+    "email": "bhavna.gupta@example.com",
     "title": "Content Strategist",
     "department": "Marketing",
     "location": "Bengaluru",
@@ -778,7 +778,7 @@
   },
   "E1038": {
     "name": "Leela Patel",
-    "email": "leela.patel@brightpath.example",
+    "email": "leela.patel@example.com",
     "title": "Content Strategist",
     "department": "Marketing",
     "location": "Bengaluru",
@@ -799,7 +799,7 @@
   },
   "E1039": {
     "name": "Tanvi Singh",
-    "email": "tanvi.singh@brightpath.example",
+    "email": "tanvi.singh@example.com",
     "title": "Finance Manager",
     "department": "Finance",
     "location": "Bengaluru",
@@ -820,7 +820,7 @@
   },
   "E1040": {
     "name": "Rohan Sharma",
-    "email": "rohan.sharma@brightpath.example",
+    "email": "rohan.sharma@example.com",
     "title": "Accountant",
     "department": "Finance",
     "location": "Bengaluru",
@@ -841,7 +841,7 @@
   },
   "E1041": {
     "name": "Diya Pillai",
-    "email": "diya.pillai@brightpath.example",
+    "email": "diya.pillai@example.com",
     "title": "Financial Analyst",
     "department": "Finance",
     "location": "Pune",
@@ -862,7 +862,7 @@
   },
   "E1042": {
     "name": "Gaurav Fernandes",
-    "email": "gaurav.fernandes@brightpath.example",
+    "email": "gaurav.fernandes@example.com",
     "title": "Accountant",
     "department": "Finance",
     "location": "Hyderabad",
@@ -883,7 +883,7 @@
   },
   "E1043": {
     "name": "Neha Desai",
-    "email": "neha.desai@brightpath.example",
+    "email": "neha.desai@example.com",
     "title": "Head of People",
     "department": "People",
     "location": "Bengaluru",
@@ -904,7 +904,7 @@
   },
   "E1044": {
     "name": "Naveen Hegde",
-    "email": "naveen.hegde@brightpath.example",
+    "email": "naveen.hegde@example.com",
     "title": "HR Business Partner",
     "department": "People",
     "location": "Chennai",
@@ -925,7 +925,7 @@
   },
   "E1045": {
     "name": "Farah Sharma",
-    "email": "farah.sharma@brightpath.example",
+    "email": "farah.sharma@example.com",
     "title": "Operations Lead",
     "department": "Operations",
     "location": "Bengaluru",
@@ -946,7 +946,7 @@
   },
   "E1046": {
     "name": "Lakshmi Mishra",
-    "email": "lakshmi.mishra@brightpath.example",
+    "email": "lakshmi.mishra@example.com",
     "title": "Office Manager",
     "department": "Operations",
     "location": "Bengaluru",
@@ -967,7 +967,7 @@
   },
   "E1047": {
     "name": "Bhavna Patel",
-    "email": "bhavna.patel@brightpath.example",
+    "email": "bhavna.patel@example.com",
     "title": "Office Manager",
     "department": "Operations",
     "location": "Bengaluru",
@@ -988,7 +988,7 @@
   },
   "E1048": {
     "name": "Nikhil Banerjee",
-    "email": "nikhil.banerjee@brightpath.example",
+    "email": "nikhil.banerjee@example.com",
     "title": "Office Manager",
     "department": "Operations",
     "location": "Bengaluru",

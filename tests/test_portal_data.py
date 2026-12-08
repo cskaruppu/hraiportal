@@ -79,7 +79,7 @@ def test_chat_events_and_ratings():
     [
         (("3.2 Sick Leave",), "Leave"),
         (("1.3 Cashless Hospitalisation and Claims",), "Insurance"),
-        (("2.4 Approval Workflow", "Brightpath_Benefits_and_Expense_Policy.pdf"), "Expenses"),
+        (("2.4 Approval Workflow", "Benefits_and_Expense_Policy.pdf"), "Expenses"),
         (("2.2 Hybrid and Remote Work Eligibility",), "Remote Work"),
         (("What is the vesting schedule for employee stock options?",), "Pay & Contracts"),
         (("Can I bring my dog to the office?",), "General"),
@@ -103,3 +103,22 @@ def test_recommendations_are_personal():
     for r in asha:
         assert r["cite"] and r["ask"].endswith("?")
     assert probation_end(employee("E1001")) == date(2027, 1, 5)
+
+
+def test_logo_follows_app_name():
+    from src.ui.theme import logo_svg
+
+    svg = logo_svg("TCS AI Intelligence")
+    assert ">T</text>" in svg and ">TCS</text>" in svg and ">AI INTELLIGENCE</text>" in svg
+    assert "&lt;b&gt;" in logo_svg("<b> Portal")  # names are escaped
+    assert "letter-spacing" not in logo_svg("Acme")  # one-word name: no second line
+
+
+def test_service_name_is_app_name_slug(monkeypatch):
+    from src import observability
+
+    monkeypatch.delenv("OTEL_SERVICE_NAME", raising=False)
+    monkeypatch.setattr(observability, "APP_NAME", "TCS AI Intelligence")
+    assert observability.service_name() == "tcs-ai-intelligence"
+    monkeypatch.setenv("OTEL_SERVICE_NAME", "hr-portal-prod")
+    assert observability.service_name() == "hr-portal-prod"

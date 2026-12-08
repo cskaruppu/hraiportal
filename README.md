@@ -1,6 +1,7 @@
 # Brightpath People Hub – HR portal with an AI policy assistant
 
-An HR portal for a fictional company, Brightpath Technologies. Employees get a self-service workspace and an
+An HR portal with a fictional demo brand, Brightpath Technologies, that you can rename in `.env`
+(see [Branding](#branding)). Employees get a self-service workspace and an
 assistant that answers HR questions **only from the indexed HR policy PDFs**, citing the exact document, section
 and page. HR admins get a command center, case management and an HR copilot. An auditor role gets read-only
 oversight. Every AI request passes through guardrails, is traced, and lands in a tamper-evident audit log.
@@ -119,8 +120,22 @@ traces, guardrail events, cases and audit history). **Security & audit → Reset
 | `AUDIT_RETENTION_DAYS` | `365` | Keep the audit log this long |
 | `AUDIT_SIGNING_KEY` | random key in `data/.audit_key` | Key that signs the audit log. In production, load it from a secrets manager |
 | `OTEL_EXPORTER_OTLP_ENDPOINT` | not set (local only) | OTLP gRPC endpoint for traces, e.g. `http://localhost:4317` |
-| `OTEL_SERVICE_NAME` | `brightpath-people-hub` | Service name in your tracing tool |
+| `OTEL_SERVICE_NAME` | the app name, e.g. `brightpath-people-hub` | Service name in your tracing tool |
 | `LOG_LEVEL` | `INFO` | JSON log level |
+
+### Branding
+
+The portal's name and organisation come from `.env`, so you can brand a demo for your audience without
+changing code:
+
+| Setting | Default | Shown in |
+|---|---|---|
+| `APP_NAME` | `Brightpath People Hub` | Browser tab, logo (first word large, the rest in small caps), sign-in page, telemetry service name |
+| `COMPANY_NAME` | `Brightpath Technologies` | Sign-in page, Ask HR, the assistant's instructions and its refusal messages |
+| `COMPANY_EMAIL_DOMAIN` | `example.com` | Work emails on this domain aren't redacted as personal data |
+
+For example, `APP_NAME=Acme HR Assistant` and `COMPANY_NAME=Acme Corp`, then restart the app. The sample
+policies, people and activity stay fictional, and the sign-in page says so.
 
 ## Screenshots
 
@@ -183,5 +198,4 @@ When a real user gets a bad answer, add that question to the golden set.
 
 Upload PDFs in **Policy management** (they're scanned first) or drop them into `data/policies/` and rebuild
 the index. Section detection expects numbered headings on their own line (e.g. `3.2 Sick Leave`); adjust
-`HEADING_RE` in `src/ingest.py` for other formats. The sample PDFs describe a fictional company, Brightpath
-Technologies.
+`HEADING_RE` in `src/ingest.py` for other formats. The sample PDFs are fictional and name no company.

@@ -1,4 +1,5 @@
-"""Generate sample HR policy PDFs for a fictional company (Brightpath Technologies).
+"""Generate sample HR policy PDFs for a fictional company. They name no company, so they suit any
+branding (APP_NAME / COMPANY_NAME in .env).
 
 Run:  uv run python scripts/make_sample_policies.py
 Replace these PDFs with your real HR documents in data/policies/ at any time.
@@ -15,7 +16,7 @@ HANDBOOK = [
     ("1. Introduction", [
         ("1.1 Purpose of this Handbook", [
             "This handbook explains the core policies that apply to all full-time employees of "
-            "Brightpath Technologies. It is maintained by the HR team and reviewed every year. "
+            "the company. It is maintained by the HR team and reviewed every year. "
             "Where a local law gives an employee more favourable terms, the law prevails.",
         ]),
         ("1.2 Who to Contact", [
@@ -157,7 +158,7 @@ class PolicyPDF(FPDF):
 
     def header(self):
         self.set_font("Helvetica", "I", 8)
-        self.cell(0, 8, f"Brightpath Technologies (fictional) - {self.doc_title}", align="R")
+        self.cell(0, 8, f"Sample HR policy (fictional) - {self.doc_title}", align="R")
         self.ln(10)
 
     def footer(self):
@@ -189,7 +190,7 @@ def build(filename: str, title: str, chapters) -> Path:
 
 if __name__ == "__main__":
     for p in (
-        build("Brightpath_Employee_Handbook.pdf", "Employee Handbook", HANDBOOK),
-        build("Brightpath_Benefits_and_Expense_Policy.pdf", "Benefits and Expense Policy", BENEFITS),
+        build("Employee_Handbook.pdf", "Employee Handbook", HANDBOOK),
+        build("Benefits_and_Expense_Policy.pdf", "Benefits and Expense Policy", BENEFITS),
     ):
         print("Created", p)

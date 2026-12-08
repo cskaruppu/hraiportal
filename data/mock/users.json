@@ -2,42 +2,42 @@
   "asha.rao": {
     "employee_id": "E1001",
     "name": "Asha Rao",
-    "email": "asha.rao@brightpath.example",
+    "email": "asha.rao@example.com",
     "role": "employee",
     "password_hash": "pbkdf2_sha256$600000$AVemmW7IIpb8cxKzgbZW8g==$VEsPJBhxvF2yWOn4aLNVHH6uhzRYwOmfLTiiJmUPs5c="
   },
   "vikram.shah": {
     "employee_id": "E1002",
     "name": "Vikram Shah",
-    "email": "vikram.shah@brightpath.example",
+    "email": "vikram.shah@example.com",
     "role": "employee",
     "password_hash": "pbkdf2_sha256$600000$V6FE7l7EWYt0VdYykYzLug==$7h2R3jimoFQmSXC83sMkxLsenrS7vKWrwTOjGph6NH4="
   },
   "meera.iyer": {
     "employee_id": "E1003",
     "name": "Meera Iyer",
-    "email": "meera.iyer@brightpath.example",
+    "email": "meera.iyer@example.com",
     "role": "employee",
     "password_hash": "pbkdf2_sha256$600000$rrHSKVbKtvkaLWDPtAUVfw==$i4j1G3SbXXOzYqiLjSB27qFPllfrFCvgwVuQav4ulbM="
   },
   "priya.nair": {
     "employee_id": "E1004",
     "name": "Priya Nair",
-    "email": "priya.nair@brightpath.example",
+    "email": "priya.nair@example.com",
     "role": "hr_admin",
     "password_hash": "pbkdf2_sha256$600000$shFs9S8JxrGL+DC3XzDsqQ==$8Z9fWo46EMaMjq2GOHSiaZoPYCbSyo+SCCbtvfEum0A="
   },
   "rahul.menon": {
     "employee_id": "E1005",
     "name": "Rahul Menon",
-    "email": "rahul.menon@brightpath.example",
+    "email": "rahul.menon@example.com",
     "role": "hr_admin",
     "password_hash": "pbkdf2_sha256$600000$URaXEpA2aQk2ixKh4wc//A==$Fz+3CdTmrH7RfJrG0WURUveZErYvpXAugWxVEBEcQN0="
   },
   "farah.sharma": {
     "employee_id": "E1045",
     "name": "Farah Sharma",
-    "email": "farah.sharma@brightpath.example",
+    "email": "farah.sharma@example.com",
     "role": "auditor",
     "password_hash": "pbkdf2_sha256$600000$T0s/7ILnAQxgmhN3Sl8Isg==$xISeqtsh0lTlYGAESDHdwMfz0NC8WqqhVxC3THRB2YI="
   }

@@ -26,14 +26,14 @@ def test_golden_set_is_well_formed():
 
 
 def test_grader_passes_correct_cited_answer():
-    r = result("You get 12 days of paid sick leave a year (Brightpath_Employee_Handbook.pdf, Section 3.2, p. 3).")
+    r = result("You get 12 days of paid sick leave a year (Employee_Handbook.pdf, Section 3.2, p. 3).")
     assert grade_answer(CASE, r) == {"facts": True, "citation": True}
 
 
 def test_grader_ignores_numbers_inside_citations():
     # "3.2" and "p. 3" must not count as the fact "3"
     case = {**CASE, "must_include": [["3", "three"]]}
-    r = result("You get several days (Brightpath_Employee_Handbook.pdf, Section 3.2, p. 3).")
+    r = result("You get several days (Employee_Handbook.pdf, Section 3.2, p. 3).")
     assert grade_answer(case, r)["facts"] is False
 
 

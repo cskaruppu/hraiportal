@@ -1,8 +1,11 @@
 """Sign-in page: credentials form plus one-click demo accounts (which use the same checks)."""
 
+import html
+
 import streamlit as st
 
 from src import auth
+from src.config import APP_NAME, COMPANY_NAME
 from src.ui import session
 from src.ui.theme import LOGO_IMG, card
 
@@ -39,11 +42,11 @@ def render() -> None:
         st.html(
             f'<div class="hero">{LOGO_IMG}'
             "<h1>Your HR, answered in seconds.</h1>"
-            "<p>Brightpath People Hub is the AI-powered HR portal for employees and the People team: "
-            "policy answers, leave, requests and HR operations in one place.</p>"
+            f"<p>{html.escape(APP_NAME)} is the AI-powered HR portal for {html.escape(COMPANY_NAME)} employees and the "
+            "People team: policy answers, leave, requests and HR operations in one place.</p>"
             f"{feats}"
-            '<p class="fine" style="color:#9fb3d1;margin-top:2rem">Brightpath Technologies is a fictional '
-            "company. All people and data in this demo are made up.</p>"
+            '<p class="fine" style="color:#9fb3d1;margin-top:2rem">Demo environment: the policies, people and '
+            "activity shown here are fictional sample data.</p>"
             "</div>"
         )
 

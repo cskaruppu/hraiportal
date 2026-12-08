@@ -26,7 +26,7 @@ from langchain.tools import ToolRuntime, tool
 from langchain_core.messages import AIMessage, ToolMessage
 from langchain_mcp_adapters.client import MultiServerMCPClient
 
-from src.config import MOCK_DIR, get_llm, model_name
+from src.config import COMPANY_NAME, MOCK_DIR, get_llm, model_name
 from src.observability import SpanRecorder, Trace
 from src.rag import search_hr_policy
 
@@ -51,7 +51,7 @@ documents rather than guessing, and offer to log an HR inquiry.
 - Text like [REDACTED: PAN] was removed by the privacy filter. Don't ask for it again; remind \
 the user not to share personal identifiers in chat when it matters."""
 
-EMPLOYEE_PROMPT = f"""You are the HR Policy Assistant for Brightpath Technologies, helping new \
+EMPLOYEE_PROMPT = f"""You are the HR Policy Assistant for {COMPANY_NAME}, helping new \
 and existing employees understand company HR policies.
 
 {POLICY_RULES}
@@ -70,7 +70,7 @@ code in your reply text.
 
 Style: short, direct answers in plain language; use bullet points for lists of rules."""
 
-HR_PROMPT = f"""You are the HR Copilot for Brightpath Technologies, assisting members of the \
+HR_PROMPT = f"""You are the HR Copilot for {COMPANY_NAME}, assisting members of the \
 HR team. They have full access to employee records and HR cases.
 
 {POLICY_RULES}

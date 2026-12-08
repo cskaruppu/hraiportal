@@ -1,4 +1,4 @@
-"""Brightpath People Hub: AI HR assistant with employee self-service and an HR admin console.
+"""HR portal: AI HR assistant with employee self-service and an HR admin console.
 
 Run:  uv run streamlit run app.py   then open http://localhost:8501
 
@@ -13,13 +13,13 @@ import html
 import streamlit as st
 
 from src import auth, observability, store
-from src.config import llm_status
+from src.config import APP_NAME, llm_status
 from src.ingest import build_index, index_size
 from src.ui import assistant, employee, governance, hr, login, nav, session
-from src.ui.theme import LOGO_PATH, inject_css, role_pill
+from src.ui.theme import LOGO_SVG, inject_css, role_pill
 
 st.set_page_config(
-    page_title="Brightpath People Hub",
+    page_title=APP_NAME,
     page_icon=":material/diversity_3:",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -78,7 +78,7 @@ for section, permission, fn, title, icon, url in PAGES:
     if auth.can(user, permission):
         pages.setdefault(section, []).append(page(fn, title, icon, url, default=url == "home"))
 
-st.logo(str(LOGO_PATH), size="large")
+st.logo(LOGO_SVG, size="large")
 with st.sidebar:
     rec_title = employee.employee_title(user.employee_id)
     st.html(

@@ -16,7 +16,7 @@ from src import auth, guardrails, store
 from src.ai_gateway import RATE_LIMIT_REQUESTS, RATE_LIMIT_WINDOW_MINUTES
 from src.config import CHROMA_DIR, llm_provider, llm_status, model_name
 from src.hr_data import employees
-from src.observability import otel_endpoint, percentile
+from src.observability import otel_endpoint, percentile, service_name
 from src.ui import charts
 from src.ui.session import require
 from src.ui.theme import card, card_title, fmt_dt, page_header
@@ -457,6 +457,6 @@ def _health() -> None:
             ("Rate limit", f"{RATE_LIMIT_REQUESTS} questions / {RATE_LIMIT_WINDOW_MINUTES} min per user"),
             ("Max question length", f"{guardrails.MAX_INPUT_CHARS:,} characters"),
             ("Retention", f"{store.RETENTION_DAYS} days (audit log {store.AUDIT_RETENTION_DAYS})"),
-            ("Telemetry service name", os.getenv("OTEL_SERVICE_NAME", "brightpath-people-hub")),
+            ("Telemetry service name", service_name()),
         ]
         st.markdown("| Setting | Value |\n|---|---|\n" + "\n".join(f"| {k} | {v} |" for k, v in settings))

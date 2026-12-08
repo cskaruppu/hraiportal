@@ -17,7 +17,7 @@ from src.config import CHROMA_DIR, COLLECTION, POLICY_DIR
 
 # "3. Leave Policy" (chapter) or "3.2 Sick Leave" (section): short, title-like lines.
 HEADING_RE = re.compile(r"^(\d+(?:\.\d+)?)\.?\s+([A-Z][A-Za-z ,&()/-]{2,60})$")
-NOISE_RE = re.compile(r"^(Page \d+|Brightpath Technologies \(fictional\) - .*)$")
+NOISE_RE = re.compile(r"^(Page \d+|.{0,60}\(fictional\) - .*)$")  # page footer and sample-PDF header
 
 
 class LocalEmbeddings(Embeddings):

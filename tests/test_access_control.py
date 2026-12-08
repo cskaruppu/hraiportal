@@ -40,7 +40,7 @@ def test_accounts_hold_no_plain_passwords():
 def test_sign_in_by_username_or_email():
     user, msg = auth.authenticate("Asha.Rao", auth.DEMO_PASSWORD)
     assert user and user.employee_id == "E1001" and user.role == "employee" and msg == ""
-    user, _ = auth.authenticate("priya.nair@brightpath.example", auth.DEMO_PASSWORD)
+    user, _ = auth.authenticate("priya.nair@example.com", auth.DEMO_PASSWORD)
     assert user and user.role == "hr_admin"
 
 

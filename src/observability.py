@@ -14,6 +14,7 @@ import json
 import logging
 import math
 import os
+import re
 import threading
 import time
 import uuid
@@ -25,11 +26,17 @@ from typing import Any
 
 from langchain_core.callbacks import BaseCallbackHandler
 
+from src.config import APP_NAME
+
 LOG = logging.getLogger("hr_portal")
-SERVICE_NAME = "brightpath-people-hub"
 
 # Span kinds, in the order the waterfall legend shows them.
 KINDS = {"guardrail": "Guardrail", "retrieval": "Retrieval", "llm": "Model call", "tool": "Tool call"}
+
+
+def service_name() -> str:
+    """OTEL_SERVICE_NAME, or the app name as a slug ("Brightpath People Hub" -> "brightpath-people-hub")."""
+    return os.getenv("OTEL_SERVICE_NAME", "").strip() or re.sub(r"[^a-z0-9]+", "-", APP_NAME.lower()).strip("-")
 
 
 # ---------- structured logs ----------
@@ -237,7 +244,7 @@ def _tracer():
                     from opentelemetry.sdk.trace import TracerProvider
                     from opentelemetry.sdk.trace.export import BatchSpanProcessor
 
-                    name = os.getenv("OTEL_SERVICE_NAME", SERVICE_NAME)
+                    name = service_name()
                     provider = TracerProvider(resource=Resource.create({"service.name": name}))
                     # The exporter reads OTEL_EXPORTER_OTLP_ENDPOINT / _HEADERS itself.
                     provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter()))

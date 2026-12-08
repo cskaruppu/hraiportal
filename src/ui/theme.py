@@ -2,14 +2,44 @@
 
 import base64
 import html
-from pathlib import Path
 
 import streamlit as st
 
-LOGO_PATH = Path(__file__).resolve().parents[2] / "assets" / "logo.svg"
+from src.config import APP_NAME
+
+_LOGO_FONT = "system-ui, -apple-system, Segoe UI, sans-serif"
+
+
+def logo_svg(app_name: str) -> str:
+    """Wordmark for the app name: a lettermark tile, the first word, and the rest in small caps.
+    "Brightpath People Hub" -> [B] Brightpath / PEOPLE HUB."""
+    words = app_name.split() or ["HR"]
+    first, rest = words[0], " ".join(words[1:]).upper()
+    # Rough text widths (bold 15px; 11px caps with letter spacing) so long names aren't cut off.
+    width = round(44 + max(9.5 * len(first), 8.6 * len(rest)) + 6)
+    name_y, rest_svg = 19, ""
+    if rest:
+        rest_svg = (
+            f'<text x="44" y="34" font-family="{_LOGO_FONT}" font-size="11" font-weight="500" fill="#9dc8f7" '
+            f'letter-spacing="1.2">{html.escape(rest)}</text>'
+        )
+    else:
+        name_y = 25
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="40" viewBox="0 0 {width} 40">'
+        '<rect x="2" y="4" width="32" height="32" rx="8" fill="#338ced"/>'
+        f'<text x="18" y="27" text-anchor="middle" font-family="{_LOGO_FONT}" font-size="19" font-weight="800" '
+        f'fill="#ffffff">{html.escape(first[0].upper())}</text>'
+        f'<text x="44" y="{name_y}" font-family="{_LOGO_FONT}" font-size="15" font-weight="700" fill="#ffffff">'
+        f"{html.escape(first)}</text>"
+        f"{rest_svg}</svg>"
+    )
+
+
+LOGO_SVG = logo_svg(APP_NAME)
 LOGO_IMG = (
-    '<img alt="Brightpath People Hub" height="40" src="data:image/svg+xml;base64,'
-    + base64.b64encode(LOGO_PATH.read_bytes()).decode()
+    f'<img alt="{html.escape(APP_NAME)}" height="40" src="data:image/svg+xml;base64,'
+    + base64.b64encode(LOGO_SVG.encode()).decode()
     + '">'
 )
 

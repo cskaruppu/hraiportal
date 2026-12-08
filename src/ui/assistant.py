@@ -10,7 +10,7 @@ import html
 import streamlit as st
 
 from src import ai_gateway, auth, store
-from src.config import llm_status
+from src.config import COMPANY_NAME, llm_status
 from src.guardrails import RULE_LABELS
 from src.hr_data import employee, recommendations
 from src.ui import nav
@@ -22,7 +22,7 @@ MODES = {
         "permission": "assistant.self",
         "eyebrow": "My workspace",
         "title": "Ask HR",
-        "subtitle": "Answers come from the company's HR policies, with document, section and page citations.",
+        "subtitle": f"Answers come from the {COMPANY_NAME} HR policies, with document, section and page citations.",
         "scope": (
             "Your assistant can read the policy documents and **your own** leave balance and HR "
             "requests. It can't see anyone else's records."

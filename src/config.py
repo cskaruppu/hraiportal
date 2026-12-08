@@ -21,6 +21,12 @@ DB_PATH = Path(os.getenv("HR_PORTAL_DB") or BASE_DIR / "data" / "hr_portal.db")
 COLLECTION = "hr_policies"
 OLLAMA_URL = "http://127.0.0.1:11434"
 
+# Branding. Set these in .env to rebrand the portal for your audience; the demo data stays fictional.
+APP_NAME = os.getenv("APP_NAME", "").strip() or "Brightpath People Hub"
+COMPANY_NAME = os.getenv("COMPANY_NAME", "").strip() or "Brightpath Technologies"
+# Work emails on this domain aren't treated as personal data by the guardrails.
+COMPANY_EMAIL_DOMAIN = os.getenv("COMPANY_EMAIL_DOMAIN", "").strip().lower() or "example.com"
+
 
 def llm_provider() -> str:
     """'ollama' (free, local) or 'anthropic' (Claude API), from LLM_PROVIDER in .env."""

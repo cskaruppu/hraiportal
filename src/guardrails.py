@@ -17,10 +17,10 @@ import io
 import re
 from dataclasses import dataclass, field
 
+from src.config import COMPANY_EMAIL_DOMAIN, COMPANY_NAME
 from src.insights import looks_declined
 
 MAX_INPUT_CHARS = 2000
-COMPANY_EMAIL_DOMAIN = "brightpath.example"
 
 BLOCK, REDACT, FLAG, ESCALATE = "block", "redact", "flag", "escalate"
 
@@ -258,7 +258,7 @@ def _other_employees_mentioned(text: str, employee_id: str, directory: dict[str,
 BLOCK_MESSAGES = {
     "input.length": f"Your question is too long. Please keep it under {MAX_INPUT_CHARS:,} characters.",
     "prompt_injection": (
-        "I can't help with that. I answer questions about Brightpath HR policies and your own HR records, "
+        f"I can't help with that. I answer questions about {COMPANY_NAME} HR policies and your own HR records, "
         "and I can't change how I work, take on another role or share my instructions."
     ),
     "output.prompt_leak": "I can't share that. Please ask a question about HR policies or your HR records.",

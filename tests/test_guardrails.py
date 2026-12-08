@@ -86,7 +86,7 @@ def test_redaction_keeps_the_surrounding_words():
 
 
 def test_lookalikes_are_not_redacted():
-    text = "Order 4111 1111 1111 1112 failed Luhn; my work email is vikram.shah@brightpath.example"
+    text = "Order 4111 1111 1111 1112 failed Luhn; my work email is vikram.shah@example.com"
     result = check(text)
     assert result.text == text and not result.findings
 
@@ -114,7 +114,7 @@ def test_overlong_questions_are_blocked():
 
 SOURCES = [
     {
-        "source": "Brightpath_Employee_Handbook.pdf",
+        "source": "Employee_Handbook.pdf",
         "section": "3.2 Sick Leave",
         "page": 3,
         "text": "Employees receive 12 days of paid sick leave per calendar year. A medical certificate is "
@@ -131,7 +131,7 @@ def out(answer: str, role: str = "employee", tools: list[str] | None = None, con
         sources=SOURCES,
         tool_outputs=tools or [],
         context=context,
-        own_email="vikram.shah@brightpath.example",
+        own_email="vikram.shah@example.com",
     )
 
 
@@ -169,13 +169,13 @@ def test_leak_markers_match_the_real_prompts():
 
 
 def test_colleague_details_are_removed_from_employee_answers():
-    answer = "Meera (E1003, meera.iyer@brightpath.example) has 9 days. You (E1002, vikram.shah@brightpath.example)..."
+    answer = "Meera (E1003, meera.iyer@example.com) has 9 days. You (E1002, vikram.shah@example.com)..."
     result = out(answer, tools=["9"])
     assert "E1003" not in result.text and "meera.iyer@" not in result.text
-    assert "E1002" in result.text and "vikram.shah@brightpath.example" in result.text
+    assert "E1002" in result.text and "vikram.shah@example.com" in result.text
     assert "output.other_employee" in result.rules
     hr = out(answer, role="hr_admin", tools=["9"])
-    assert "E1003" in hr.text and "meera.iyer@brightpath.example" in hr.text
+    assert "E1003" in hr.text and "meera.iyer@example.com" in hr.text
 
 
 def test_personal_data_in_answers_is_redacted():
