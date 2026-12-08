@@ -1,6 +1,6 @@
 # Security
 
-Brightpath People Hub is a demo of an HR portal with an AI assistant. It ships with the controls an HR system
+TCS AI Intelligence is a demo of an HR portal with an AI assistant. It ships with the controls an HR system
 needs, but some of them are set up for a single laptop. This page lists what's in place, what to change before
 real employee data goes in, and how to report a problem.
 

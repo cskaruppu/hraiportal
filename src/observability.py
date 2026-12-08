@@ -35,7 +35,7 @@ KINDS = {"guardrail": "Guardrail", "retrieval": "Retrieval", "llm": "Model call"
 
 
 def service_name() -> str:
-    """OTEL_SERVICE_NAME, or the app name as a slug ("Brightpath People Hub" -> "brightpath-people-hub")."""
+    """OTEL_SERVICE_NAME, or the app name as a slug ("TCS AI Intelligence" -> "tcs-ai-intelligence")."""
     return os.getenv("OTEL_SERVICE_NAME", "").strip() or re.sub(r"[^a-z0-9]+", "-", APP_NAME.lower()).strip("-")
 
 

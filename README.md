@@ -1,7 +1,7 @@
-# Brightpath People Hub – HR portal with an AI policy assistant
+# TCS AI Intelligence – HR portal with an AI policy assistant
 
-An HR portal with a fictional demo brand, Brightpath Technologies, that you can rename in `.env`
-(see [Branding](#branding)). Employees get a self-service workspace and an
+An HR portal for TCS AI Lab Innovation, built as a demo: the sample policies, people and activity are fictional
+(see [Branding](#branding) to rename it). Employees get a self-service workspace and an
 assistant that answers HR questions **only from the indexed HR policy PDFs**, citing the exact document, section
 and page. HR admins get a command center, case management and an HR copilot. An auditor role gets read-only
 oversight. Every AI request passes through guardrails, is traced, and lands in a tamper-evident audit log.
@@ -120,18 +120,18 @@ traces, guardrail events, cases and audit history). **Security & audit → Reset
 | `AUDIT_RETENTION_DAYS` | `365` | Keep the audit log this long |
 | `AUDIT_SIGNING_KEY` | random key in `data/.audit_key` | Key that signs the audit log. In production, load it from a secrets manager |
 | `OTEL_EXPORTER_OTLP_ENDPOINT` | not set (local only) | OTLP gRPC endpoint for traces, e.g. `http://localhost:4317` |
-| `OTEL_SERVICE_NAME` | the app name, e.g. `brightpath-people-hub` | Service name in your tracing tool |
+| `OTEL_SERVICE_NAME` | the app name, e.g. `tcs-ai-intelligence` | Service name in your tracing tool |
 | `LOG_LEVEL` | `INFO` | JSON log level |
 
 ### Branding
 
-The portal's name and organisation come from `.env`, so you can brand a demo for your audience without
-changing code:
+The portal is named **TCS AI Intelligence** for **TCS AI Lab Innovation**. To brand a demo for another audience, set
+these in `.env` (no code changes needed):
 
 | Setting | Default | Shown in |
 |---|---|---|
-| `APP_NAME` | `Brightpath People Hub` | Browser tab, logo (first word large, the rest in small caps), sign-in page, telemetry service name |
-| `COMPANY_NAME` | `Brightpath Technologies` | Sign-in page, Ask HR, the assistant's instructions and its refusal messages |
+| `APP_NAME` | `TCS AI Intelligence` | Browser tab, logo (first word large, the rest in small caps), sign-in page, telemetry service name |
+| `COMPANY_NAME` | `TCS AI Lab Innovation` | Sign-in page, Ask HR, the assistant's instructions and its refusal messages |
 | `COMPANY_EMAIL_DOMAIN` | `example.com` | Work emails on this domain aren't redacted as personal data |
 
 For example, `APP_NAME=Acme HR Assistant` and `COMPANY_NAME=Acme Corp`, then restart the app. The sample

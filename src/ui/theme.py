@@ -12,7 +12,7 @@ _LOGO_FONT = "system-ui, -apple-system, Segoe UI, sans-serif"
 
 def logo_svg(app_name: str) -> str:
     """Wordmark for the app name: a lettermark tile, the first word, and the rest in small caps.
-    "Brightpath People Hub" -> [B] Brightpath / PEOPLE HUB."""
+    "TCS AI Intelligence" -> [T] TCS / AI INTELLIGENCE."""
     words = app_name.split() or ["HR"]
     first, rest = words[0], " ".join(words[1:]).upper()
     # Rough text widths (bold 15px; 11px caps with letter spacing) so long names aren't cut off.
