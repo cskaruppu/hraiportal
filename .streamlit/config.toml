@@ -1,0 +1,29 @@
+# Brightpath People Hub theme (Streamlit reads this automatically).
+[theme]
+base = "light"
+primaryColor = "#2370cd"
+backgroundColor = "#f5f7fb"
+secondaryBackgroundColor = "#eef2f8"
+textColor = "#191919"
+linkColor = "#1b64be"
+borderColor = "#e1e6ef"
+showWidgetBorder = true
+baseRadius = "medium"
+font = "sans-serif"
+chartCategoricalColors = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
+
+[theme.sidebar]
+backgroundColor = "#0f1f3d"
+secondaryBackgroundColor = "#1a2d52"
+textColor = "#dbe4f3"
+primaryColor = "#84b9f3"
+borderColor = "#23385f"
+
+[server]
+maxUploadSize = 20  # MB; matches the policy upload limit
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

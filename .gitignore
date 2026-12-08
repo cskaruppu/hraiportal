@@ -17,3 +17,6 @@ data/mock/hr_inquiries.json
 # Evaluation run outputs
 eval_reports/
 logs/
+
+# Portal database (cases, assistant analytics, audit log)
+data/hr_portal.db*

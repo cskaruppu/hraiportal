@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+import os
 import sys
 
 import pytest
@@ -42,10 +43,12 @@ def test_mcp_server_tools():
 
     async def run():
         client = MultiServerMCPClient(
-            {"hr": {"transport": "stdio", "command": sys.executable, "args": [str(MCP_SERVER)]}}
+            {"hr": {"transport": "stdio", "command": sys.executable, "args": [str(MCP_SERVER)],
+                    "env": dict(os.environ)}}
         )
         tools = {t.name: t for t in await client.get_tools()}
-        assert {"get_leave_balance", "log_hr_inquiry"} <= set(tools)
+        assert {"get_leave_balance", "log_hr_inquiry", "list_hr_inquiries", "search_employees",
+                "get_employee_profile", "workforce_summary"} <= set(tools)
         return await tools["get_leave_balance"].ainvoke({"employee_id": "E1002"})
 
     out = asyncio.run(run())

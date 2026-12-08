@@ -1,8 +1,1010 @@
 {
-  "E1001": {"name": "Asha Rao", "department": "Engineering", "joined": "2026-10-05", "on_probation": true,
-            "leave_balance": {"annual": 3.0, "sick": 12, "casual": 6}},
-  "E1002": {"name": "Vikram Shah", "department": "Sales", "joined": "2025-03-17", "on_probation": false,
-            "leave_balance": {"annual": 11.5, "sick": 8, "casual": 2}},
-  "E1003": {"name": "Meera Iyer", "department": "Finance", "joined": "2024-07-01", "on_probation": false,
-            "leave_balance": {"annual": 16.0, "sick": 10, "casual": 4}}
+  "E1001": {
+    "name": "Asha Rao",
+    "email": "asha.rao@brightpath.example",
+    "title": "Software Engineer",
+    "department": "Engineering",
+    "location": "Bengaluru",
+    "manager_id": "E1006",
+    "employment_type": "Full-time",
+    "joined": "2026-10-05",
+    "on_probation": true,
+    "leave_balance": {
+      "annual": 3.0,
+      "sick": 12,
+      "casual": 6
+    },
+    "leave_taken_ytd": {
+      "annual": 0.0,
+      "sick": 0,
+      "casual": 0
+    }
+  },
+  "E1002": {
+    "name": "Vikram Shah",
+    "email": "vikram.shah@brightpath.example",
+    "title": "Account Executive",
+    "department": "Sales",
+    "location": "Pune",
+    "manager_id": "E1021",
+    "employment_type": "Full-time",
+    "joined": "2025-03-17",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 11.5,
+      "sick": 8,
+      "casual": 2
+    },
+    "leave_taken_ytd": {
+      "annual": 9.0,
+      "sick": 4,
+      "casual": 4
+    }
+  },
+  "E1003": {
+    "name": "Meera Iyer",
+    "email": "meera.iyer@brightpath.example",
+    "title": "Financial Analyst",
+    "department": "Finance",
+    "location": "Bengaluru",
+    "manager_id": "E1039",
+    "employment_type": "Full-time",
+    "joined": "2024-07-01",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 16.0,
+      "sick": 10,
+      "casual": 4
+    },
+    "leave_taken_ytd": {
+      "annual": 8.0,
+      "sick": 2,
+      "casual": 2
+    }
+  },
+  "E1004": {
+    "name": "Priya Nair",
+    "email": "priya.nair@brightpath.example",
+    "title": "HR Business Partner",
+    "department": "People",
+    "location": "Bengaluru",
+    "manager_id": "E1043",
+    "employment_type": "Full-time",
+    "joined": "2022-01-10",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 12.0,
+      "sick": 11,
+      "casual": 3
+    },
+    "leave_taken_ytd": {
+      "annual": 14.0,
+      "sick": 1,
+      "casual": 3
+    }
+  },
+  "E1005": {
+    "name": "Rahul Menon",
+    "email": "rahul.menon@brightpath.example",
+    "title": "HR Operations Specialist",
+    "department": "People",
+    "location": "Bengaluru",
+    "manager_id": "E1043",
+    "employment_type": "Full-time",
+    "joined": "2023-06-05",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 9.5,
+      "sick": 9,
+      "casual": 1
+    },
+    "leave_taken_ytd": {
+      "annual": 15.5,
+      "sick": 3,
+      "casual": 5
+    }
+  },
+  "E1006": {
+    "name": "Farah Reddy",
+    "email": "farah.reddy@brightpath.example",
+    "title": "Engineering Manager",
+    "department": "Engineering",
+    "location": "Bengaluru",
+    "manager_id": null,
+    "employment_type": "Full-time",
+    "joined": "2021-04-02",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 8.0,
+      "sick": 4,
+      "casual": 3
+    },
+    "leave_taken_ytd": {
+      "annual": 16.0,
+      "sick": 8,
+      "casual": 3
+    }
+  },
+  "E1007": {
+    "name": "Farah Banerjee",
+    "email": "farah.banerjee@brightpath.example",
+    "title": "Software Engineer",
+    "department": "Engineering",
+    "location": "Bengaluru",
+    "manager_id": "E1006",
+    "employment_type": "Full-time",
+    "joined": "2026-02-22",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 6.0,
+      "sick": 6,
+      "casual": 2
+    },
+    "leave_taken_ytd": {
+      "annual": 7.5,
+      "sick": 6,
+      "casual": 4
+    }
+  },
+  "E1008": {
+    "name": "Suresh Singh",
+    "email": "suresh.singh@brightpath.example",
+    "title": "QA Engineer",
+    "department": "Engineering",
+    "location": "Bengaluru",
+    "manager_id": "E1006",
+    "employment_type": "Full-time",
+    "joined": "2024-10-14",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 14.0,
+      "sick": 12,
+      "casual": 2
+    },
+    "leave_taken_ytd": {
+      "annual": 10.0,
+      "sick": 0,
+      "casual": 4
+    }
+  },
+  "E1009": {
+    "name": "Nikhil Khan",
+    "email": "nikhil.khan@brightpath.example",
+    "title": "Software Engineer",
+    "department": "Engineering",
+    "location": "Hyderabad",
+    "manager_id": "E1006",
+    "employment_type": "Full-time",
+    "joined": "2026-09-23",
+    "on_probation": true,
+    "leave_balance": {
+      "annual": 0.5,
+      "sick": 11,
+      "casual": 1
+    },
+    "leave_taken_ytd": {
+      "annual": 2.5,
+      "sick": 1,
+      "casual": 5
+    }
+  },
+  "E1010": {
+    "name": "Farah Mehta",
+    "email": "farah.mehta@brightpath.example",
+    "title": "Senior Software Engineer",
+    "department": "Engineering",
+    "location": "Pune",
+    "manager_id": "E1006",
+    "employment_type": "Full-time",
+    "joined": "2021-12-24",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 2.5,
+      "sick": 5,
+      "casual": 1
+    },
+    "leave_taken_ytd": {
+      "annual": 15.5,
+      "sick": 7,
+      "casual": 5
+    }
+  },
+  "E1011": {
+    "name": "Tarun Joshi",
+    "email": "tarun.joshi@brightpath.example",
+    "title": "DevOps Engineer",
+    "department": "Engineering",
+    "location": "Pune",
+    "manager_id": "E1006",
+    "employment_type": "Full-time",
+    "joined": "2022-11-12",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 17.5,
+      "sick": 4,
+      "casual": 1
+    },
+    "leave_taken_ytd": {
+      "annual": 10.5,
+      "sick": 8,
+      "casual": 5
+    }
+  },
+  "E1012": {
+    "name": "Nandini Kapoor",
+    "email": "nandini.kapoor@brightpath.example",
+    "title": "DevOps Engineer",
+    "department": "Engineering",
+    "location": "Hyderabad",
+    "manager_id": "E1006",
+    "employment_type": "Full-time",
+    "joined": "2022-06-06",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 16.0,
+      "sick": 10,
+      "casual": 1
+    },
+    "leave_taken_ytd": {
+      "annual": 2.0,
+      "sick": 2,
+      "casual": 5
+    }
+  },
+  "E1013": {
+    "name": "Gayatri Saxena",
+    "email": "gayatri.saxena@brightpath.example",
+    "title": "DevOps Engineer",
+    "department": "Engineering",
+    "location": "Pune",
+    "manager_id": "E1006",
+    "employment_type": "Full-time",
+    "joined": "2024-11-26",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 12.5,
+      "sick": 8,
+      "casual": 1
+    },
+    "leave_taken_ytd": {
+      "annual": 7.5,
+      "sick": 4,
+      "casual": 5
+    }
+  },
+  "E1014": {
+    "name": "Gayatri Banerjee",
+    "email": "gayatri.banerjee@brightpath.example",
+    "title": "Senior Software Engineer",
+    "department": "Engineering",
+    "location": "Bengaluru",
+    "manager_id": "E1006",
+    "employment_type": "Full-time",
+    "joined": "2024-12-27",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 8.5,
+      "sick": 4,
+      "casual": 1
+    },
+    "leave_taken_ytd": {
+      "annual": 14.5,
+      "sick": 8,
+      "casual": 5
+    }
+  },
+  "E1015": {
+    "name": "Harsh Bose",
+    "email": "harsh.bose@brightpath.example",
+    "title": "Software Engineer",
+    "department": "Engineering",
+    "location": "Pune",
+    "manager_id": "E1006",
+    "employment_type": "Full-time",
+    "joined": "2020-07-07",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 17.0,
+      "sick": 4,
+      "casual": 4
+    },
+    "leave_taken_ytd": {
+      "annual": 9.0,
+      "sick": 8,
+      "casual": 2
+    }
+  },
+  "E1016": {
+    "name": "Pooja Kapoor",
+    "email": "pooja.kapoor@brightpath.example",
+    "title": "Software Engineer",
+    "department": "Engineering",
+    "location": "Bengaluru",
+    "manager_id": "E1006",
+    "employment_type": "Full-time",
+    "joined": "2024-10-14",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 23.0,
+      "sick": 8,
+      "casual": 3
+    },
+    "leave_taken_ytd": {
+      "annual": 3.0,
+      "sick": 4,
+      "casual": 3
+    }
+  },
+  "E1017": {
+    "name": "Arjun Menon",
+    "email": "arjun.menon@brightpath.example",
+    "title": "Head of Product",
+    "department": "Product",
+    "location": "Bengaluru",
+    "manager_id": null,
+    "employment_type": "Full-time",
+    "joined": "2021-04-28",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 19.0,
+      "sick": 12,
+      "casual": 6
+    },
+    "leave_taken_ytd": {
+      "annual": 4.0,
+      "sick": 0,
+      "casual": 0
+    }
+  },
+  "E1018": {
+    "name": "Imran Singh",
+    "email": "imran.singh@brightpath.example",
+    "title": "Product Manager",
+    "department": "Product",
+    "location": "Bengaluru",
+    "manager_id": "E1017",
+    "employment_type": "Full-time",
+    "joined": "2020-05-06",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 16.5,
+      "sick": 9,
+      "casual": 5
+    },
+    "leave_taken_ytd": {
+      "annual": 11.5,
+      "sick": 3,
+      "casual": 1
+    }
+  },
+  "E1019": {
+    "name": "Sanya Patel",
+    "email": "sanya.patel@brightpath.example",
+    "title": "Product Designer",
+    "department": "Product",
+    "location": "Bengaluru",
+    "manager_id": "E1017",
+    "employment_type": "Full-time",
+    "joined": "2022-06-04",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 15.5,
+      "sick": 7,
+      "casual": 5
+    },
+    "leave_taken_ytd": {
+      "annual": 12.5,
+      "sick": 5,
+      "casual": 1
+    }
+  },
+  "E1020": {
+    "name": "Manish Hegde",
+    "email": "manish.hegde@brightpath.example",
+    "title": "Product Manager",
+    "department": "Product",
+    "location": "Bengaluru",
+    "manager_id": "E1017",
+    "employment_type": "Full-time",
+    "joined": "2024-12-06",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 13.0,
+      "sick": 10,
+      "casual": 2
+    },
+    "leave_taken_ytd": {
+      "annual": 13.0,
+      "sick": 2,
+      "casual": 4
+    }
+  },
+  "E1021": {
+    "name": "Deepak Singh",
+    "email": "deepak.singh@brightpath.example",
+    "title": "Regional Sales Manager",
+    "department": "Sales",
+    "location": "Bengaluru",
+    "manager_id": null,
+    "employment_type": "Full-time",
+    "joined": "2019-10-02",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 14.5,
+      "sick": 4,
+      "casual": 4
+    },
+    "leave_taken_ytd": {
+      "annual": 11.5,
+      "sick": 8,
+      "casual": 2
+    }
+  },
+  "E1022": {
+    "name": "Suresh Hegde",
+    "email": "suresh.hegde@brightpath.example",
+    "title": "Sales Development Rep",
+    "department": "Sales",
+    "location": "Hyderabad",
+    "manager_id": "E1021",
+    "employment_type": "Full-time",
+    "joined": "2020-12-06",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 13.5,
+      "sick": 3,
+      "casual": 4
+    },
+    "leave_taken_ytd": {
+      "annual": 14.5,
+      "sick": 9,
+      "casual": 2
+    }
+  },
+  "E1023": {
+    "name": "Suresh Verma",
+    "email": "suresh.verma@brightpath.example",
+    "title": "Account Executive",
+    "department": "Sales",
+    "location": "Bengaluru",
+    "manager_id": "E1021",
+    "employment_type": "Full-time",
+    "joined": "2025-03-31",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 5.5,
+      "sick": 6,
+      "casual": 6
+    },
+    "leave_taken_ytd": {
+      "annual": 14.5,
+      "sick": 6,
+      "casual": 0
+    }
+  },
+  "E1024": {
+    "name": "Amit Reddy",
+    "email": "amit.reddy@brightpath.example",
+    "title": "Sales Development Rep",
+    "department": "Sales",
+    "location": "Hyderabad",
+    "manager_id": "E1021",
+    "employment_type": "Full-time",
+    "joined": "2026-10-15",
+    "on_probation": true,
+    "leave_balance": {
+      "annual": 0.5,
+      "sick": 12,
+      "casual": 6
+    },
+    "leave_taken_ytd": {
+      "annual": 1.0,
+      "sick": 0,
+      "casual": 0
+    }
+  },
+  "E1025": {
+    "name": "Deepak Bose",
+    "email": "deepak.bose@brightpath.example",
+    "title": "Sales Development Rep",
+    "department": "Sales",
+    "location": "Hyderabad",
+    "manager_id": "E1021",
+    "employment_type": "Full-time",
+    "joined": "2024-06-17",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 11.0,
+      "sick": 5,
+      "casual": 3
+    },
+    "leave_taken_ytd": {
+      "annual": 7.0,
+      "sick": 7,
+      "casual": 3
+    }
+  },
+  "E1026": {
+    "name": "Sanya Saxena",
+    "email": "sanya.saxena@brightpath.example",
+    "title": "Account Executive",
+    "department": "Sales",
+    "location": "Hyderabad",
+    "manager_id": "E1021",
+    "employment_type": "Full-time",
+    "joined": "2026-01-16",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 7.0,
+      "sick": 9,
+      "casual": 3
+    },
+    "leave_taken_ytd": {
+      "annual": 8.0,
+      "sick": 3,
+      "casual": 3
+    }
+  },
+  "E1027": {
+    "name": "Divya Rao",
+    "email": "divya.rao@brightpath.example",
+    "title": "Sales Development Rep",
+    "department": "Sales",
+    "location": "Chennai",
+    "manager_id": "E1021",
+    "employment_type": "Full-time",
+    "joined": "2020-03-11",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 12.5,
+      "sick": 12,
+      "casual": 5
+    },
+    "leave_taken_ytd": {
+      "annual": 10.5,
+      "sick": 0,
+      "casual": 1
+    }
+  },
+  "E1028": {
+    "name": "Pooja Patel",
+    "email": "pooja.patel@brightpath.example",
+    "title": "Customer Success Lead",
+    "department": "Customer Success",
+    "location": "Chennai",
+    "manager_id": null,
+    "employment_type": "Full-time",
+    "joined": "2019-04-15",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 19.0,
+      "sick": 9,
+      "casual": 3
+    },
+    "leave_taken_ytd": {
+      "annual": 9.0,
+      "sick": 3,
+      "casual": 3
+    }
+  },
+  "E1029": {
+    "name": "Leela Sharma",
+    "email": "leela.sharma@brightpath.example",
+    "title": "Support Specialist",
+    "department": "Customer Success",
+    "location": "Bengaluru",
+    "manager_id": "E1028",
+    "employment_type": "Full-time",
+    "joined": "2025-05-10",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 23.0,
+      "sick": 4,
+      "casual": 5
+    },
+    "leave_taken_ytd": {
+      "annual": 5.0,
+      "sick": 8,
+      "casual": 1
+    }
+  },
+  "E1030": {
+    "name": "Joseph Srinivasan",
+    "email": "joseph.srinivasan@brightpath.example",
+    "title": "Support Specialist",
+    "department": "Customer Success",
+    "location": "Bengaluru",
+    "manager_id": "E1028",
+    "employment_type": "Full-time",
+    "joined": "2022-06-22",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 15.5,
+      "sick": 6,
+      "casual": 0
+    },
+    "leave_taken_ytd": {
+      "annual": 8.5,
+      "sick": 6,
+      "casual": 6
+    }
+  },
+  "E1031": {
+    "name": "Amit Pillai",
+    "email": "amit.pillai@brightpath.example",
+    "title": "Support Specialist",
+    "department": "Customer Success",
+    "location": "Pune",
+    "manager_id": "E1028",
+    "employment_type": "Full-time",
+    "joined": "2021-05-16",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 17.0,
+      "sick": 5,
+      "casual": 0
+    },
+    "leave_taken_ytd": {
+      "annual": 6.0,
+      "sick": 7,
+      "casual": 6
+    }
+  },
+  "E1032": {
+    "name": "Harsh Rao",
+    "email": "harsh.rao@brightpath.example",
+    "title": "Support Specialist",
+    "department": "Customer Success",
+    "location": "Hyderabad",
+    "manager_id": "E1028",
+    "employment_type": "Full-time",
+    "joined": "2025-03-28",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 13.5,
+      "sick": 11,
+      "casual": 2
+    },
+    "leave_taken_ytd": {
+      "annual": 9.5,
+      "sick": 1,
+      "casual": 4
+    }
+  },
+  "E1033": {
+    "name": "Tanvi Khan",
+    "email": "tanvi.khan@brightpath.example",
+    "title": "Customer Success Manager",
+    "department": "Customer Success",
+    "location": "Pune",
+    "manager_id": "E1028",
+    "employment_type": "Full-time",
+    "joined": "2026-11-01",
+    "on_probation": true,
+    "leave_balance": {
+      "annual": 1.0,
+      "sick": 12,
+      "casual": 6
+    },
+    "leave_taken_ytd": {
+      "annual": 0.5,
+      "sick": 0,
+      "casual": 0
+    }
+  },
+  "E1034": {
+    "name": "Mitali Bose",
+    "email": "mitali.bose@brightpath.example",
+    "title": "Marketing Manager",
+    "department": "Marketing",
+    "location": "Bengaluru",
+    "manager_id": null,
+    "employment_type": "Full-time",
+    "joined": "2021-04-21",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 17.5,
+      "sick": 10,
+      "casual": 6
+    },
+    "leave_taken_ytd": {
+      "annual": 10.5,
+      "sick": 2,
+      "casual": 0
+    }
+  },
+  "E1035": {
+    "name": "Aditya Chatterjee",
+    "email": "aditya.chatterjee@brightpath.example",
+    "title": "Content Strategist",
+    "department": "Marketing",
+    "location": "Hyderabad",
+    "manager_id": "E1034",
+    "employment_type": "Full-time",
+    "joined": "2025-10-31",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 9.5,
+      "sick": 9,
+      "casual": 6
+    },
+    "leave_taken_ytd": {
+      "annual": 14.5,
+      "sick": 3,
+      "casual": 0
+    }
+  },
+  "E1036": {
+    "name": "Tanvi Krishnan",
+    "email": "tanvi.krishnan@brightpath.example",
+    "title": "Marketing Specialist",
+    "department": "Marketing",
+    "location": "Chennai",
+    "manager_id": "E1034",
+    "employment_type": "Full-time",
+    "joined": "2021-10-26",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 11.0,
+      "sick": 3,
+      "casual": 4
+    },
+    "leave_taken_ytd": {
+      "annual": 11.0,
+      "sick": 9,
+      "casual": 2
+    }
+  },
+  "E1037": {
+    "name": "Bhavna Gupta",
+    "email": "bhavna.gupta@brightpath.example",
+    "title": "Content Strategist",
+    "department": "Marketing",
+    "location": "Bengaluru",
+    "manager_id": "E1034",
+    "employment_type": "Full-time",
+    "joined": "2026-10-26",
+    "on_probation": true,
+    "leave_balance": {
+      "annual": 1.5,
+      "sick": 6,
+      "casual": 5
+    },
+    "leave_taken_ytd": {
+      "annual": 0.0,
+      "sick": 6,
+      "casual": 1
+    }
+  },
+  "E1038": {
+    "name": "Leela Patel",
+    "email": "leela.patel@brightpath.example",
+    "title": "Content Strategist",
+    "department": "Marketing",
+    "location": "Bengaluru",
+    "manager_id": "E1034",
+    "employment_type": "Full-time",
+    "joined": "2021-06-29",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 14.0,
+      "sick": 11,
+      "casual": 2
+    },
+    "leave_taken_ytd": {
+      "annual": 12.0,
+      "sick": 1,
+      "casual": 4
+    }
+  },
+  "E1039": {
+    "name": "Tanvi Singh",
+    "email": "tanvi.singh@brightpath.example",
+    "title": "Finance Manager",
+    "department": "Finance",
+    "location": "Bengaluru",
+    "manager_id": null,
+    "employment_type": "Full-time",
+    "joined": "2019-05-17",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 15.5,
+      "sick": 10,
+      "casual": 4
+    },
+    "leave_taken_ytd": {
+      "annual": 6.5,
+      "sick": 2,
+      "casual": 2
+    }
+  },
+  "E1040": {
+    "name": "Rohan Sharma",
+    "email": "rohan.sharma@brightpath.example",
+    "title": "Accountant",
+    "department": "Finance",
+    "location": "Bengaluru",
+    "manager_id": "E1039",
+    "employment_type": "Full-time",
+    "joined": "2022-04-18",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 9.5,
+      "sick": 12,
+      "casual": 6
+    },
+    "leave_taken_ytd": {
+      "annual": 8.5,
+      "sick": 0,
+      "casual": 0
+    }
+  },
+  "E1041": {
+    "name": "Diya Pillai",
+    "email": "diya.pillai@brightpath.example",
+    "title": "Financial Analyst",
+    "department": "Finance",
+    "location": "Pune",
+    "manager_id": "E1039",
+    "employment_type": "Full-time",
+    "joined": "2025-09-15",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 17.0,
+      "sick": 7,
+      "casual": 4
+    },
+    "leave_taken_ytd": {
+      "annual": 11.0,
+      "sick": 5,
+      "casual": 2
+    }
+  },
+  "E1042": {
+    "name": "Gaurav Fernandes",
+    "email": "gaurav.fernandes@brightpath.example",
+    "title": "Accountant",
+    "department": "Finance",
+    "location": "Hyderabad",
+    "manager_id": "E1039",
+    "employment_type": "Full-time",
+    "joined": "2026-04-24",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 10.0,
+      "sick": 6,
+      "casual": 4
+    },
+    "leave_taken_ytd": {
+      "annual": 0.5,
+      "sick": 6,
+      "casual": 2
+    }
+  },
+  "E1043": {
+    "name": "Neha Desai",
+    "email": "neha.desai@brightpath.example",
+    "title": "Head of People",
+    "department": "People",
+    "location": "Bengaluru",
+    "manager_id": null,
+    "employment_type": "Full-time",
+    "joined": "2021-08-11",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 17.5,
+      "sick": 11,
+      "casual": 1
+    },
+    "leave_taken_ytd": {
+      "annual": 8.5,
+      "sick": 1,
+      "casual": 5
+    }
+  },
+  "E1044": {
+    "name": "Naveen Hegde",
+    "email": "naveen.hegde@brightpath.example",
+    "title": "HR Business Partner",
+    "department": "People",
+    "location": "Chennai",
+    "manager_id": "E1043",
+    "employment_type": "Full-time",
+    "joined": "2022-03-27",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 14.0,
+      "sick": 7,
+      "casual": 6
+    },
+    "leave_taken_ytd": {
+      "annual": 8.0,
+      "sick": 5,
+      "casual": 0
+    }
+  },
+  "E1045": {
+    "name": "Farah Sharma",
+    "email": "farah.sharma@brightpath.example",
+    "title": "Operations Lead",
+    "department": "Operations",
+    "location": "Bengaluru",
+    "manager_id": null,
+    "employment_type": "Full-time",
+    "joined": "2020-08-05",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 9.0,
+      "sick": 8,
+      "casual": 1
+    },
+    "leave_taken_ytd": {
+      "annual": 13.0,
+      "sick": 4,
+      "casual": 5
+    }
+  },
+  "E1046": {
+    "name": "Lakshmi Mishra",
+    "email": "lakshmi.mishra@brightpath.example",
+    "title": "Office Manager",
+    "department": "Operations",
+    "location": "Bengaluru",
+    "manager_id": "E1045",
+    "employment_type": "Full-time",
+    "joined": "2025-12-24",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 2.0,
+      "sick": 4,
+      "casual": 4
+    },
+    "leave_taken_ytd": {
+      "annual": 16.0,
+      "sick": 8,
+      "casual": 2
+    }
+  },
+  "E1047": {
+    "name": "Bhavna Patel",
+    "email": "bhavna.patel@brightpath.example",
+    "title": "Office Manager",
+    "department": "Operations",
+    "location": "Bengaluru",
+    "manager_id": "E1045",
+    "employment_type": "Full-time",
+    "joined": "2020-09-04",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 19.5,
+      "sick": 11,
+      "casual": 6
+    },
+    "leave_taken_ytd": {
+      "annual": 4.5,
+      "sick": 1,
+      "casual": 0
+    }
+  },
+  "E1048": {
+    "name": "Nikhil Banerjee",
+    "email": "nikhil.banerjee@brightpath.example",
+    "title": "Office Manager",
+    "department": "Operations",
+    "location": "Bengaluru",
+    "manager_id": "E1045",
+    "employment_type": "Full-time",
+    "joined": "2022-10-20",
+    "on_probation": false,
+    "leave_balance": {
+      "annual": 21.0,
+      "sick": 3,
+      "casual": 5
+    },
+    "leave_taken_ytd": {
+      "annual": 2.0,
+      "sick": 9,
+      "casual": 1
+    }
+  }
 }

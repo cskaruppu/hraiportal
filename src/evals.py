@@ -26,18 +26,12 @@ from datetime import datetime
 from pathlib import Path
 
 from src.config import BASE_DIR, llm_status
+from src.insights import DECLINE_PHRASES
 from src.rag import TOP_K, retrieve
 
 GOLDEN_PATH = BASE_DIR / "data" / "eval" / "golden_set.json"
 REPORT_DIR = BASE_DIR / "eval_reports"
 
-# Phrases that show the assistant declined instead of inventing an answer.
-DECLINE_PHRASES = (
-    "couldn't find", "could not find", "can't find", "cannot find", "unable to find", "didn't find",
-    "did not find", "not find", "no information", "not mentioned", "not covered in", "doesn't cover",
-    "does not cover", "don't cover", "do not cover", "not specified", "not addressed", "don't have",
-    "do not have", "not in the policy", "not included in", "hr inquiry", "log an inquiry", "raise this with hr",
-)
 CITATION_RE = re.compile(r"\([^()]*(?:\.pdf|section|handbook|policy|p\.\s*\d)[^()]*\)", re.IGNORECASE)
 
 

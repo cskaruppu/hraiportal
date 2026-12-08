@@ -16,6 +16,8 @@ load_dotenv(BASE_DIR / ".env")
 POLICY_DIR = BASE_DIR / "data" / "policies"
 MOCK_DIR = BASE_DIR / "data" / "mock"
 CHROMA_DIR = BASE_DIR / "chroma_db"
+# Cases, assistant analytics and the audit log. HR_PORTAL_DB points tests at a throwaway database.
+DB_PATH = Path(os.getenv("HR_PORTAL_DB") or BASE_DIR / "data" / "hr_portal.db")
 COLLECTION = "hr_policies"
 OLLAMA_URL = "http://127.0.0.1:11434"
 
