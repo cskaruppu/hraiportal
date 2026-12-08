@@ -37,6 +37,21 @@ Streamlit UI (app.py)
 | Score full answers on the golden set | `uv run python -m src.evals` (report in `eval_reports/`) |
 | Re-check specific questions | `uv run python -m src.evals --ids sick-entitlement,oos-pets` |
 
+## Updating and deploying (GitHub → this machine)
+
+Code lives at https://github.com/cskaruppu/hraiportal (branch `main`).
+
+1. Make changes, then `git add -A`, `git commit -m "..."`, `git push`, either here or on any machine.
+2. GitHub Actions runs lint, tests and the retrieval evaluation on every push (see the **Actions** tab).
+   Deploy only when the run is green.
+3. On the machine that hosts the app:
+   `powershell -ExecutionPolicy Bypass -File scripts\deploy.ps1`
+   It pulls the latest code, installs dependencies, runs the tests, rebuilds the index, starts Ollama if
+   needed and restarts the app on http://localhost:8501. If the tests fail it stops and leaves the
+   running version alone. App logs go to `logs\app.log`.
+
+`.env` (API keys, model choice) is never pushed. Create it on each machine from `.env.example`.
+
 ## Evaluation
 
 `data/eval/golden_set.json` holds HR questions with known answers: policy questions, personal

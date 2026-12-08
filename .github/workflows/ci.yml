@@ -1,0 +1,25 @@
+name: CI
+
+# Runs on every push and pull request. No API key or LLM needed:
+# tests cover indexing, retrieval quality (golden set), the MCP tools and the eval grader.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Install dependencies
+        run: uv sync --locked
+      - name: Lint
+        run: uv run ruff check .
+      - name: Tests
+        run: uv run pytest -q
+      - name: Retrieval evaluation (golden set)
+        run: uv run python -m src.evals --retrieval-only --min-pass 0.95

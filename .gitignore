@@ -16,3 +16,4 @@ data/mock/hr_inquiries.json
 
 # Evaluation run outputs
 eval_reports/
+logs/
