@@ -1,0 +1,8 @@
+{
+  "E1001": {"name": "Asha Rao", "department": "Engineering", "joined": "2026-10-05", "on_probation": true,
+            "leave_balance": {"annual": 3.0, "sick": 12, "casual": 6}},
+  "E1002": {"name": "Vikram Shah", "department": "Sales", "joined": "2025-03-17", "on_probation": false,
+            "leave_balance": {"annual": 11.5, "sick": 8, "casual": 2}},
+  "E1003": {"name": "Meera Iyer", "department": "Finance", "joined": "2024-07-01", "on_probation": false,
+            "leave_balance": {"annual": 16.0, "sick": 10, "casual": 4}}
+}
